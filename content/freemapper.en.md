@@ -30,11 +30,11 @@ lead = "freemapper turns the open geodata of a German state and OpenStreetMap in
 | Sprint | ISSprOM 2019-2 | 1:4000 or 1:5000 |
 | Forest | ISOM 2017-2 | 1:15 000, 1:10 000 or 1:7500 |
 
-freemapper knows fifteen German states, all except Thuringia. Poland is usable too (terrain model, aerial photos, buildings and land use from GUGiK).
+freemapper knows fifteen German states, all except Thuringia. Outside Germany, Poland is usable (terrain model, aerial photos, buildings and land use from GUGiK). Czechia (ČÚZK) and Sweden (Lantmäteriet, no aerial photo, with a free Geotorget account) are a preview.
 How good the map gets depends on the data of the state;
 the [manual](@/handbuch/freemapper/_index.en.md) names them for each, the
 [examples](@/beispiele.en.md) show a sprint and a forest map
-for each, and one for Poland.
+for each, and one for Poland, Czechia and Sweden.
 
 The program texts come in German, English and Polish and in 18 more languages (Czech, Danish, Spanish, Estonian,
 Finnish, French, Hungarian, Italian, Lithuanian, Latvian, Norwegian, Dutch, Portuguese, Russian, Slovak, Slovenian,
