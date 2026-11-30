@@ -17,7 +17,7 @@ steps = [
   { repo = "freemapper-print", text = "druckt ein Kartenblatt je Bahn." },
 ]
 states_title = "Für welche Orte?"
-states_text = "freemapper kennt die offenen Geodaten von fünfzehn Bundesländern: Gebäude und Nutzung aus dem Liegenschaftskataster, Geländemodell, Luftbild und Oberflächenmodell. Dazu kommt OpenStreetMap. Außerhalb Deutschlands sind Polen (GUGiK, Kataster EGiB) und Tschechien (ČÚZK) nutzbar: Höhenmodell, Luftbild, Gebäude und Landnutzung. Schweden (Lantmäteriet, ohne Luftbild) ist eine Vorschau."
+states_text = "freemapper kennt die offenen Geodaten von fünfzehn Bundesländern: Gebäude und Nutzung aus dem Liegenschaftskataster, Geländemodell, Luftbild und Oberflächenmodell. Dazu kommt OpenStreetMap. Außerhalb Deutschlands sind Polen (GUGiK, Kataster EGiB) und Tschechien (ČÚZK) nutzbar: Höhenmodell, Luftbild, Gebäude und Landnutzung. Schweden (Lantmäteriet, ohne Luftbild) und Österreich (BEV und basemap.at, Gebäude in Tirol und Wien aus den Landesdiensten, sonst aus OpenStreetMap) sind Vorschauen."
 states = [
   "Baden-Württemberg", "Bayern", "Berlin", "Brandenburg", "Bremen", "Hamburg", "Hessen",
   "Mecklenburg-Vorpommern", "Niedersachsen", "Nordrhein-Westfalen", "Rheinland-Pfalz", "Saarland",
