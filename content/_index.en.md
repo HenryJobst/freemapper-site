@@ -17,13 +17,9 @@ steps = [
   { repo = "freemapper-print", text = "prints one map sheet per course." },
 ]
 states_title = "For which places?"
-states_text = "freemapper knows the open geodata of fifteen German states: buildings and land use from the cadastre, terrain model, aerial photos and surface model. OpenStreetMap comes on top. Outside Germany, Poland, Czechia, Austria and Switzerland with Liechtenstein are usable. Sweden is a preview; its building register and orthophoto are still missing because the release for them has not been granted. The manual names the data sources of each country."
-states = [
-  "Baden-Württemberg", "Bavaria", "Berlin", "Brandenburg", "Bremen", "Hamburg", "Hesse",
-  "Lower Saxony", "Mecklenburg-Vorpommern", "North Rhine-Westphalia", "Rhineland-Palatinate", "Saarland",
-  "Saxony", "Saxony-Anhalt", "Schleswig-Holstein",
-]
-states_missing = "Thuringia is included but without terrain, because the height server of the state is offline."
+states_text = "freemapper knows the open geodata of all German states: buildings and land use from the cadastre, terrain model, aerial photos and surface model. OpenStreetMap comes on top. Outside Germany, Poland, Czechia, Austria, Switzerland and Liechtenstein are usable; Sweden is a preview. The manual names the data sources of each country."
+states = ["Germany*", "Poland", "Czechia", "Austria", "Switzerland", "Liechtenstein", "Sweden*"]
+states_missing = "* Parts are still missing in Thuringia: there is no terrain because the height server of the state is offline. For Sweden the building register and the orthophoto of Lantmäteriet are missing because the release for them has not been granted."
 ai_title = "With an AI assistant"
 ai_text = "An AI assistant such as Claude or Codex can install and run freemapper, from the command line or as an MCP server. You say which map you need and for which place; the assistant sets up the project and makes the map. Its instructions are in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md)."
 free_title = "Free software"
