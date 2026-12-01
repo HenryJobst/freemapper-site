@@ -1,7 +1,7 @@
 +++
 title = "Beispiele"
 template = "gallery.html"
-description = "Beispielkarten von freemapper: je eine Sprint- und eine Waldkarte für jedes Bundesland und für Polen, Tschechien und Schweden."
+description = "Beispielkarten von freemapper: je eine Sprint- und eine Waldkarte für jedes Bundesland und für Polen, Tschechien, Schweden und Österreich."
 +++
 
 Für jedes Bundesland gibt es eine Sprintkarte und eine Waldkarte, jeweils ein Gebiet, aus dem freemapper besonders viel
