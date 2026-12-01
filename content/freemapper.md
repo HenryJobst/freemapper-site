@@ -30,7 +30,7 @@ lead = "freemapper macht aus den offenen Geodaten eines Bundeslandes und aus Ope
 | Sprint | ISSprOM 2019-2 | 1:4000 oder 1:5000 |
 | Wald | ISOM 2017-2 | 1:15 000, 1:10 000 oder 1:7500 |
 
-freemapper kennt fünfzehn Bundesländer, alle außer Thüringen. Außerhalb Deutschlands sind Polen (GUGiK) und Tschechien (ČÚZK) nutzbar, jeweils mit Höhenmodell, Luftbild, Gebäuden und Landnutzung. Schweden (Lantmäteriet, ohne Luftbild, mit einem kostenlosen Geotorget-Konto, mit Hinweisen zu Schutzgebieten und Denkmälern) und Österreich (Höhenmodell vom BEV, Luftbild von basemap.at, Gebäude in Tirol und Wien aus den Landesdiensten, sonst aus OpenStreetMap, mit Hinweisen zu Schutzgebieten und Denkmälern) sind Vorschauen.
+freemapper kennt fünfzehn Bundesländer vollständig; Thüringen ist dabei, hat aber kein Gelände, weil der Höhenserver des Landes offline ist. Außerhalb Deutschlands sind Polen (GUGiK), Tschechien (ČÚZK) und Österreich nutzbar, jeweils mit Höhenmodell, Luftbild, Gebäuden und Landnutzung. Bei Österreich kommen das Höhenmodell vom BEV und das Luftbild von basemap.at; Gebäude in Tirol und Wien stammen aus den Landesdiensten, sonst aus OpenStreetMap, dazu Hinweise zu Schutzgebieten und Denkmälern. Schweden (Lantmäteriet, ohne Luftbild, mit einem kostenlosen Geotorget-Konto, mit Hinweisen zu Schutzgebieten und Denkmälern) ist eine Vorschau.
 Wie gut die Karte wird, hängt von den Daten des Bundeslandes ab; das [Handbuch](@/handbuch/freemapper/_index.md) nennt sie für
 jedes einzeln, die [Beispiele](@/beispiele.md) zeigen je
 eine Sprint- und eine Waldkarte, auch für Polen, Tschechien, Schweden und Österreich.
