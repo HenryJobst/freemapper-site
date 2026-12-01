@@ -17,13 +17,13 @@ steps = [
   { repo = "freemapper-print", text = "prints one map sheet per course." },
 ]
 states_title = "For which places?"
-states_text = "freemapper knows the open geodata of fifteen German states: buildings and land use from the cadastre, terrain model, aerial photos and surface model. OpenStreetMap comes on top. Outside Germany, Poland (GUGiK, the EGiB cadastre) and Czechia (ČÚZK) are usable: terrain model, aerial photos, buildings and land use. So is Austria (BEV and basemap.at, buildings in Tyrol and Vienna from the state services, elsewhere from OpenStreetMap). Switzerland with Liechtenstein (swisstopo: terrain model, surface model and aerial photo without a key, buildings from swissTLM3D, paths from OpenStreetMap) is a preview too, and so is Sweden (Lantmäteriet): buildings and paths come from OpenStreetMap; the building register and the orthophoto of Lantmäteriet are still missing because the release for them has not been granted."
+states_text = "freemapper knows the open geodata of fifteen German states: buildings and land use from the cadastre, terrain model, aerial photos and surface model. OpenStreetMap comes on top. Outside Germany, Poland, Czechia and Austria are usable. Switzerland with Liechtenstein and Sweden are previews; for Sweden the building register and the orthophoto are still missing because the release for them has not been granted. The manual names the data sources of each country."
 states = [
   "Baden-Württemberg", "Bavaria", "Berlin", "Brandenburg", "Bremen", "Hamburg", "Hesse",
   "Lower Saxony", "Mecklenburg-Vorpommern", "North Rhine-Westphalia", "Rhineland-Palatinate", "Saarland",
   "Saxony", "Saxony-Anhalt", "Schleswig-Holstein",
 ]
-states_missing = "Thuringia is included but without terrain: cadastre, aerial photo and boundary work, but the height server of the state has been offline for some time."
+states_missing = "Thuringia is included but without terrain, because the height server of the state is offline."
 ai_title = "With an AI assistant"
 ai_text = "An AI assistant such as Claude or Codex can install and run freemapper, from the command line or as an MCP server. You say which map you need and for which place; the assistant sets up the project and makes the map. Its instructions are in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md)."
 free_title = "Free software"
