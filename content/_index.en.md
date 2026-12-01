@@ -17,7 +17,7 @@ steps = [
   { repo = "freemapper-print", text = "prints one map sheet per course." },
 ]
 states_title = "For which places?"
-states_text = "freemapper knows the open geodata of fifteen German states: buildings and land use from the cadastre, terrain model, aerial photos and surface model. OpenStreetMap comes on top. Outside Germany, Poland, Czechia and Austria are usable. Switzerland with Liechtenstein and Sweden are previews; for Sweden the building register and the orthophoto are still missing because the release for them has not been granted. The manual names the data sources of each country."
+states_text = "freemapper knows the open geodata of fifteen German states: buildings and land use from the cadastre, terrain model, aerial photos and surface model. OpenStreetMap comes on top. Outside Germany, Poland, Czechia, Austria and Switzerland with Liechtenstein are usable. Sweden is a preview; its building register and orthophoto are still missing because the release for them has not been granted. The manual names the data sources of each country."
 states = [
   "Baden-Württemberg", "Bavaria", "Berlin", "Brandenburg", "Bremen", "Hamburg", "Hesse",
   "Lower Saxony", "Mecklenburg-Vorpommern", "North Rhine-Westphalia", "Rhineland-Palatinate", "Saarland",
