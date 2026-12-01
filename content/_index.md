@@ -17,13 +17,13 @@ steps = [
   { repo = "freemapper-print", text = "druckt ein Kartenblatt je Bahn." },
 ]
 states_title = "Für welche Orte?"
-states_text = "freemapper kennt die offenen Geodaten von fünfzehn Bundesländern: Gebäude und Nutzung aus dem Liegenschaftskataster, Geländemodell, Luftbild und Oberflächenmodell. Dazu kommt OpenStreetMap. Außerhalb Deutschlands sind Polen (GUGiK, Kataster EGiB) und Tschechien (ČÚZK) nutzbar: Höhenmodell, Luftbild, Gebäude und Landnutzung. Schweden (Lantmäteriet, ohne Luftbild, Gebäude und Wege aus OpenStreetMap) und Österreich (BEV und basemap.at, Gebäude in Tirol und Wien aus den Landesdiensten, sonst aus OpenStreetMap) sind Vorschauen."
+states_text = "freemapper kennt die offenen Geodaten von fünfzehn Bundesländern: Gebäude und Nutzung aus dem Liegenschaftskataster, Geländemodell, Luftbild und Oberflächenmodell. Dazu kommt OpenStreetMap. Außerhalb Deutschlands sind Polen (GUGiK, Kataster EGiB) und Tschechien (ČÚZK) nutzbar: Höhenmodell, Luftbild, Gebäude und Landnutzung. Das gilt auch für Österreich (BEV und basemap.at, Gebäude in Tirol und Wien aus den Landesdiensten, sonst aus OpenStreetMap). Schweden (Lantmäteriet, ohne Luftbild, Gebäude und Wege aus OpenStreetMap) ist eine Vorschau."
 states = [
   "Baden-Württemberg", "Bayern", "Berlin", "Brandenburg", "Bremen", "Hamburg", "Hessen",
   "Mecklenburg-Vorpommern", "Niedersachsen", "Nordrhein-Westfalen", "Rheinland-Pfalz", "Saarland",
   "Sachsen", "Sachsen-Anhalt", "Schleswig-Holstein",
 ]
-states_missing = "Für Thüringen gibt es noch keine Datenquellen."
+states_missing = "Thüringen ist dabei, aber ohne Gelände: Kataster, Luftbild und Grenze laufen, der Höhenserver des Landes ist aber seit längerem offline."
 ai_title = "Mit einem KI-Assistenten"
 ai_text = "freemapper lässt sich auch von einem KI-Assistenten wie Claude oder Codex installieren und bedienen, über die Kommandozeile oder als MCP-Server. Man sagt, welche Karte man braucht und für welchen Ort; der Assistent legt das Projekt an und erzeugt die Karte. Die Anleitung für den Assistenten steht in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md)."
 free_title = "Freie Software"
