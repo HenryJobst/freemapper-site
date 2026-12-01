@@ -30,7 +30,7 @@ lead = "freemapper turns the open geodata of a German state and OpenStreetMap in
 | Sprint | ISSprOM 2019-2 | 1:4000 or 1:5000 |
 | Forest | ISOM 2017-2 | 1:15 000, 1:10 000 or 1:7500 |
 
-freemapper knows fifteen German states, all except Thuringia. Outside Germany, Poland (GUGiK) and Czechia (ČÚZK) are usable, each with terrain model, aerial photos, buildings and land use. Sweden (Lantmäteriet, no aerial photo, with a free Geotorget account) and Austria (terrain model from the BEV, aerial photo from basemap.at, buildings in Tyrol and Vienna from the state services, elsewhere from OpenStreetMap, with notes on protected areas) are previews.
+freemapper knows fifteen German states, all except Thuringia. Outside Germany, Poland (GUGiK) and Czechia (ČÚZK) are usable, each with terrain model, aerial photos, buildings and land use. Sweden (Lantmäteriet, no aerial photo, with a free Geotorget account, with notes on protected areas and monuments) and Austria (terrain model from the BEV, aerial photo from basemap.at, buildings in Tyrol and Vienna from the state services, elsewhere from OpenStreetMap, with notes on protected areas and monuments) are previews.
 How good the map gets depends on the data of the state;
 the [manual](@/handbuch/freemapper/_index.en.md) names them for each, the
 [examples](@/beispiele.en.md) show a sprint and a forest map
