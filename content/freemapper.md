@@ -33,7 +33,8 @@ lead = "freemapper macht aus den offenen Geodaten eines Bundeslandes und aus Ope
 freemapper kennt alle Bundesländer; in Thüringen fehlt noch das Gelände, weil der Höhenserver des Landes offline ist. Außerhalb Deutschlands sind Polen (GUGiK), Tschechien (ČÚZK), Österreich und die Schweiz mit Liechtenstein nutzbar, jeweils mit Höhenmodell, Luftbild, Gebäuden und Landnutzung. Bei Österreich kommen das Höhenmodell vom BEV und das Luftbild von basemap.at; Gebäude in Tirol und Wien stammen aus den Landesdiensten, sonst aus OpenStreetMap, dazu Hinweise zu Schutzgebieten und Denkmälern. Bei der Schweiz kommen Geländemodell, Oberflächenmodell und Luftbild von der swisstopo ohne Schlüssel, die Gebäude aus swissTLM3D, dazu Hinweise zu Schutzgebieten, Kanton und Gemeinde. Schweden (Lantmäteriet, mit einem kostenlosen Geotorget-Konto, mit Hinweisen zu Schutzgebieten und Denkmälern) ist eine Vorschau: Gebäude kommen aus OpenStreetMap, das Gebäuderegister und das Orthofoto der Lantmäteriet fehlen noch, weil die Freigabe dafür aussteht.
 Wie gut die Karte wird, hängt von den Daten des Bundeslandes ab; das [Handbuch](@/handbuch/freemapper/_index.md) nennt sie für
 jedes einzeln, die [Beispiele](@/beispiele.md) zeigen je
-eine Sprint- und eine Waldkarte, auch für Polen, Tschechien, Schweden, Österreich und die Schweiz.
+eine Sprint- und eine Waldkarte, auch für Polen, Tschechien, Schweden, Österreich, die Schweiz, England, Wales und Schottland.
+Die Vorschau für Großbritannien nutzt amtliches LiDAR und OpenStreetMap. Luftbilder sind nicht eingebunden.
 
 Die Programmtexte gibt es auf Deutsch, Englisch und Polnisch und in 18 weiteren Sprachen (Tschechisch, Dänisch, Spanisch,
 Estnisch, Finnisch, Französisch, Ungarisch, Italienisch, Litauisch, Lettisch, Norwegisch, Niederländisch, Portugiesisch,
