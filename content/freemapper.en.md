@@ -61,6 +61,7 @@ freemapper init schoolyard --place "Clara-Zetkin-Schule Strausberg" --kind schoo
 freemapper run schoolyard --pdf --training
 ```
 
-To draw the area on a map instead, `freemapper select schoolyard` opens the area page in the browser. An AI
+To draw the area on a map instead, `freemapper select schoolyard` opens the area page in the browser, and `freemapper gui schoolyard` opens a program
+window of its own, without a browser. An AI
 assistant such as Claude or Codex can install and run freemapper itself; its instructions are in
 [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md).
