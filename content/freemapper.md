@@ -34,7 +34,7 @@ freemapper kennt alle Bundesländer; in Thüringen fehlt noch das Gelände, weil
 Wie gut die Karte wird, hängt von den Daten des Bundeslandes ab; das [Handbuch](@/handbuch/freemapper/_index.md) nennt sie für
 jedes einzeln, die [Beispiele](@/beispiele.md) zeigen je
 eine Sprint- und eine Waldkarte, auch für Polen, Tschechien, Schweden, Österreich, die Schweiz, England, Wales und Schottland.
-Die Vorschau für Großbritannien nutzt amtliches LiDAR und OpenStreetMap. Luftbilder sind nicht eingebunden.
+In Großbritannien erstellt freemapper Schulhof-, Sprint- und Waldkarten aus amtlichem LiDAR und OpenStreetMap. Luftbilder sind nicht eingebunden.
 
 Die Programmtexte gibt es auf Deutsch, Englisch und Polnisch und in 18 weiteren Sprachen (Tschechisch, Dänisch, Spanisch,
 Estnisch, Finnisch, Französisch, Ungarisch, Italienisch, Litauisch, Lettisch, Norwegisch, Niederländisch, Portugiesisch,
