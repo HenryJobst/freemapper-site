@@ -34,7 +34,8 @@ freemapper knows all German states; in Thuringia the terrain is still missing be
 How good the map gets depends on the data of the state;
 the [manual](@/handbuch/freemapper/_index.en.md) names them for each, the
 [examples](@/beispiele.en.md) show a sprint and a forest map
-for each, and one for Poland, Czechia, Sweden, Austria and Switzerland.
+for each supported German state and for Poland, Czechia, Sweden, Austria, Switzerland, England, Wales and Scotland.
+The Great Britain preview combines official LiDAR with OpenStreetMap and currently comes without aerial imagery.
 
 The program texts come in German, English and Polish and in 18 more languages (Czech, Danish, Spanish, Estonian,
 Finnish, French, Hungarian, Italian, Lithuanian, Latvian, Norwegian, Dutch, Portuguese, Russian, Slovak, Slovenian,
