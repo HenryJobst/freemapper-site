@@ -17,7 +17,7 @@ steps = [
   { repo = "freemapper-print", text = "druckt ein Kartenblatt je Bahn." },
 ]
 states_title = "Für welche Orte?"
-states_text = "freemapper kennt die offenen Geodaten aller deutschen Bundesländer: Gebäude und Nutzung aus dem Liegenschaftskataster, Geländemodell, Luftbild und Oberflächenmodell. Dazu kommt OpenStreetMap. Außerhalb Deutschlands sind Polen, Tschechien, Österreich, die Schweiz und Liechtenstein nutzbar, Schweden und Großbritannien sind Vorschauen. Die Datenquellen je Land nennt das Handbuch."
+states_text = "freemapper kennt die offenen Geodaten aller deutschen Bundesländer: Gebäude und Nutzung aus dem Liegenschaftskataster, Geländemodell, Luftbild und Oberflächenmodell. Dazu kommt OpenStreetMap. Außerhalb Deutschlands sind Polen, Tschechien, Österreich, die Schweiz, Liechtenstein und Großbritannien nutzbar. Großbritannien nutzt amtliches LiDAR und OpenStreetMap und hat kein Luftbild. Schweden ist eine Vorschau. Die Datenquellen je Land nennt das Handbuch."
 states = ["Deutschland*", "Polen", "Tschechien", "Österreich", "Schweiz", "Liechtenstein", "Schweden*", "Großbritannien"]
 states_missing = "* In Thüringen fehlen noch Teile: Es gibt kein Gelände, weil der Höhenserver des Landes offline ist. Bei Schweden fehlen das Gebäuderegister und das Orthofoto der Lantmäteriet, weil die Freigabe dafür aussteht."
 ai_title = "Mit einem KI-Assistenten"
