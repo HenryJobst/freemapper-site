@@ -61,7 +61,7 @@ freemapper init schulhof --place "Clara-Zetkin-Schule Strausberg" --kind schooly
 freemapper run schulhof --pdf --training
 ```
 
-Wer das Gebiet lieber auf einer Karte zeichnet, öffnet mit `freemapper select schulhof` die Gebietsseite im Browser oder mit `freemapper gui schulhof` ein eigenes
-Programmfenster ohne Browser.
+Wer das Gebiet lieber auf einer Karte zeichnet, öffnet mit `freemapper select schulhof` die Gebietsseite im Browser oder mit `freemapper gui schulhof` die
+Desktop-Anwendung, ohne Browser.
 Ein KI-Assistent wie Claude oder Codex kann freemapper auch selbst installieren und bedienen; die Anleitung für ihn
 steht in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md).
