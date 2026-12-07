@@ -1,6 +1,10 @@
 +++
 title = "Legal notice"
+description = "Legal notice of freemapper.de with the details required by § 5 DDG and how to contact the provider."
 slug = "legal-notice"
+
+[extra]
+noindex = true
 +++
 
 *This is a translation for convenience; the [German legal notice](@/impressum.md) is the binding one.*

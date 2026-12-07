@@ -1,6 +1,6 @@
 """Turns the manuals and changelogs of one program (a checkout at its release tag) into Zola content.
 
-Usage: docs.py <checkout> <repo> <tag> <content dir> <static dir>
+Usage: docs.py <checkout> <repo> <tag> <content dir> <static dir> [<release date>]
 
 - docs/manual/{de,en}.md become content/handbuch/<repo>/: the section page holds the introduction, every chapter
   (a "## " heading) is a page of its own, German and English as translations.
@@ -8,6 +8,9 @@ Usage: docs.py <checkout> <repo> <tag> <content dir> <static dir>
 - Every heading keeps the anchor GitHub gives it, so links into the documents still work. Links within the manual
   point to the chapter page, links to the README and the changelog to the site's pages, other relative links to the
   file on GitHub at the release tag, and images are copied to static/handbuch-bilder/<repo>/.
+- With a release date (YYYY-MM-DD) every page carries it as `updated`, which the sitemap gives as `lastmod`.
+- Every page gets a description for search engines: a chapter its opening prose (see `summary`), a changelog a fixed
+  sentence naming the program.
 """
 
 import posixpath
@@ -23,6 +26,12 @@ HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 MD_LINK = re.compile(r"(\]\()([^)\s]+)(\))")
 HTML_LINK = re.compile(r'((?:href|src)=")([^"]+)(")')
+DESCRIPTION_LENGTH = 160
+DESCRIPTION_MINIMUM = 110
+CHANGES = {
+    "de": "Was sich an {repo} in jeder Version geändert hat, die neueste zuerst: neue Funktionen, Änderungen und Fehlerbehebungen.",
+    "en": "What changed in {repo} in each version, newest first: new features, changes and fixes.",
+}
 
 
 def plain(text: str) -> str:
@@ -37,6 +46,68 @@ def slug(text: str) -> str:
     text = unicodedata.normalize("NFC", plain(text)).strip().lower()
     text = "".join(c for c in text if c.isalnum() or c in "-_ ")
     return text.replace(" ", "-")
+
+
+def prose(text: str) -> str:
+    """`plain`, but a code span keeps what looks like a tag (`<name>.ocd` stays `<name>.ocd`)."""
+    text = re.sub(r"`([^`]*)`", lambda m: m[1].replace("<", "\0").replace(">", "\1"), text)
+    return plain(text).replace("\0", "<").replace("\1", ">")
+
+
+def summary(lines: list[str], indices) -> str:
+    """The opening prose among `indices` as plain text, cut at a word to fit a meta description.
+
+    Paragraphs and list items count in order until the text is long enough; headings, code, tables, quotes, images
+    and HTML are skipped. A sentence that ends in a colon and introduces skipped content is left out."""
+    blocks: list[tuple[bool, list[str]]] = []  # (follows skipped content, lines)
+    current: list[str] = []
+    skipped = False
+    in_code = False
+
+    def close():
+        nonlocal current, skipped
+        if current:
+            blocks.append((skipped, current))
+            skipped = False
+        current = []
+
+    for i in indices:
+        line = lines[i]
+        text = line.strip()
+        if FENCE.match(line) or in_code:
+            if FENCE.match(line):
+                in_code = not in_code
+            close()
+            skipped = True
+            continue
+        if not text:
+            close()
+            continue
+        if HEADING.match(line) or text[0] in "|<>!" or text.startswith("[!"):
+            close()
+            skipped = True
+            continue
+        listed = re.match(r"^(?:[-*+]|\d+\.)\s+(.*)", text)
+        if listed:
+            close()
+            text = listed[1]
+        current.append(text)
+    close()
+    texts = [prose(" ".join(block)) for _, block in blocks]
+    kept = [t for k, t in enumerate(texts)
+            if not (t.endswith(":") and (k + 1 == len(blocks) or blocks[k + 1][0]))]
+    text = ""
+    for part in kept:
+        text = f"{text} {part}".strip()
+        if len(text) >= DESCRIPTION_MINIMUM:
+            break
+    text = re.sub(r"\s+", " ", text).strip()
+    if text.endswith(":"):
+        text = text[:-1] + "."
+    if len(text) <= DESCRIPTION_LENGTH:
+        return text
+    cut = text[: DESCRIPTION_LENGTH - 1].rsplit(" ", 1)[0].rstrip(",;:–-")
+    return cut + "…"
 
 
 def lines_outside_code(lines: list[str]):
@@ -97,8 +168,8 @@ class Manual:
 
 
 class Docs:
-    def __init__(self, checkout: Path, repo: str, tag: str, content: Path, static: Path):
-        self.checkout, self.repo, self.tag = checkout, repo, tag
+    def __init__(self, checkout: Path, repo: str, tag: str, content: Path, static: Path, updated: str = ""):
+        self.checkout, self.repo, self.tag, self.updated = checkout, repo, tag, updated
         self.content, self.static = content, static
         self.manuals = {lang: Manual(checkout / "docs/manual" / f"{lang}.md", lang) for lang in LANGS}
 
@@ -185,7 +256,8 @@ class Docs:
             suffix = "" if lang == "de" else ".en"
             body = self.rewrite(m.lines, m.intro(), m.anchor_of, "docs/manual", lang, True, 0)
             (out / f"_index{suffix}.md").write_text(
-                front(m.title, "manual-index.html", self.repo, self.tag, weight=None, sort=True) + body,
+                front(m.title, "manual-index.html", self.repo, self.tag, weight=None, sort=True,
+                      description=summary(m.lines, m.intro())) + body,
                 encoding="utf-8",
             )
             for k, (title, anchor, indices) in enumerate(m.chapters(), start=1):
@@ -194,7 +266,8 @@ class Docs:
                 if not number.isdigit():
                     number, text = str(k), title
                 (out / f"k{k:02d}{suffix}.md").write_text(
-                    front(text, "manual.html", self.repo, self.tag, weight=k, slug_=anchor, number=number) + body,
+                    front(text, "manual.html", self.repo, self.tag, weight=k, slug_=anchor, number=number,
+                          description=summary(m.lines, indices), updated=self.updated) + body,
                     encoding="utf-8",
                 )
         images = [d for d in ("images", "img") if (self.checkout / "docs/manual" / d).is_dir()]
@@ -214,15 +287,20 @@ class Docs:
             suffix = "" if lang == "de" else ".en"
             title = self.repo
             (changes / f"{self.repo}{suffix}.md").write_text(
-                front(title, "changelog.html", self.repo, self.tag, weight=None), encoding="utf-8"
+                front(title, "changelog.html", self.repo, self.tag, weight=None,
+                      description=CHANGES[lang].format(repo=self.repo), updated=self.updated), encoding="utf-8"
             )
             with open(changes / f"{self.repo}{suffix}.md", "a", encoding="utf-8") as f:
                 f.write(body)
 
 
 def front(title: str, template: str, repo: str, tag: str, weight, slug_: str | None = None, sort: bool = False,
-          number: str | None = None) -> str:
+          number: str | None = None, description: str = "", updated: str = "") -> str:
     lines = ["+++", f"title = {toml(title)}", f'template = "{template}"']
+    if description:
+        lines.append(f"description = {toml(description)}")
+    if updated:
+        lines.append(f"updated = {updated}")
     if weight is not None:
         lines.append(f"weight = {weight}")
     if slug_:
@@ -242,5 +320,8 @@ def toml(s: str) -> str:
 
 if __name__ == "__main__":
     checkout, repo, tag, content, static = sys.argv[1:6]
-    Docs(Path(checkout), repo, tag, Path(content), Path(static)).write()
+    updated = sys.argv[6][:10] if len(sys.argv) > 6 else ""
+    if updated and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
+        sys.exit(f"{repo}: the release date {sys.argv[6]!r} is no date")
+    Docs(Path(checkout), repo, tag, Path(content), Path(static), updated).write()
     print(f"{repo} {tag}: manual and changelog")

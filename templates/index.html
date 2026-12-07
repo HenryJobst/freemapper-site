@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+{% block head %}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebSite", "name": {{ config.title | json_encode | safe }}, "url": {{ section.permalink | json_encode | safe }}, "inLanguage": {{ lang | json_encode | safe }}, "description": {{ config.description | json_encode | safe }}}
+</script>
+{% endblock head %}
 {% block content %}
 {% set x = section.extra %}
 <section class="hero">

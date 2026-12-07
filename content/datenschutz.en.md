@@ -1,6 +1,10 @@
 +++
 title = "Privacy policy"
+description = "Privacy policy of freemapper.de: no cookies, no tracking, no content from third parties; hosted on GitHub Pages."
 slug = "privacy"
+
+[extra]
+noindex = true
 +++
 
 *This is a translation for convenience; the [German privacy policy](@/datenschutz.md) is the binding one.*
