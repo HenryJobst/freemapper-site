@@ -17,9 +17,9 @@ steps = [
   { repo = "freemapper-print", text = "druckt ein Kartenblatt je Bahn." },
 ]
 states_title = "Für welche Orte?"
-states_text = "freemapper kennt die offenen Geodaten aller deutschen Bundesländer: Gebäude und Nutzung aus dem Liegenschaftskataster, Geländemodell, Luftbild und Oberflächenmodell. Dazu kommt OpenStreetMap. Außerhalb Deutschlands sind Polen, Tschechien, Österreich, die Schweiz, Liechtenstein und Großbritannien nutzbar. Großbritannien nutzt amtliches LiDAR und OpenStreetMap und hat kein Luftbild. Schweden und Frankreich sind Vorschauen. Die Datenquellen je Land nennt das Handbuch."
-states = ["Deutschland*", "Polen", "Tschechien", "Österreich", "Schweiz", "Liechtenstein", "Schweden*", "Großbritannien", "Frankreich*"]
-states_missing = "* In Thüringen fehlen noch Teile: Es gibt kein Gelände, weil der Höhenserver des Landes offline ist. Bei Schweden fehlen das Gebäuderegister und das Orthofoto der Lantmäteriet, weil die Freigabe dafür aussteht. Frankreich umfasst das Mutterland und Korsika, ohne die Überseegebiete."
+states_text = "freemapper kennt die offenen Geodaten aller deutschen Bundesländer: Gebäude und Nutzung aus dem Liegenschaftskataster, Geländemodell, Luftbild und Oberflächenmodell. Dazu kommt OpenStreetMap. Außerhalb Deutschlands sind Polen, Tschechien, Österreich, die Schweiz, Liechtenstein, Großbritannien und Frankreich (Mutterland und Korsika) nutzbar. Großbritannien nutzt amtliches LiDAR und OpenStreetMap und hat kein Luftbild. Schweden ist eine Vorschau. Die Datenquellen je Land nennt das Handbuch."
+states = ["Deutschland*", "Polen", "Tschechien", "Österreich", "Schweiz", "Liechtenstein", "Schweden*", "Großbritannien", "Frankreich"]
+states_missing = "* In Thüringen fehlen noch Teile: Es gibt kein Gelände, weil der Höhenserver des Landes offline ist. Bei Schweden fehlen das Gebäuderegister und das Orthofoto der Lantmäteriet, weil die Freigabe dafür aussteht."
 ai_title = "Mit einem KI-Assistenten"
 ai_text = "freemapper lässt sich auch von einem KI-Assistenten wie Claude oder Codex installieren und bedienen, über die Kommandozeile oder als MCP-Server. Man sagt, welche Karte man braucht und für welchen Ort; der Assistent legt das Projekt an und erzeugt die Karte. Die Anleitung für den Assistenten steht in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md)."
 free_title = "Freie Software"

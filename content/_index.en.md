@@ -17,9 +17,9 @@ steps = [
   { repo = "freemapper-print", text = "prints one map sheet per course." },
 ]
 states_title = "For which places?"
-states_text = "freemapper knows the open geodata of all German states: buildings and land use from the cadastre, terrain model, aerial photos and surface model. OpenStreetMap comes on top. Outside Germany, Poland, Czechia, Austria, Switzerland, Liechtenstein and Great Britain are usable. Great Britain uses official LiDAR and OpenStreetMap and has no aerial imagery. Sweden and France are previews. The manual names the data sources of each country."
-states = ["Germany*", "Poland", "Czechia", "Austria", "Switzerland", "Liechtenstein", "Sweden*", "Great Britain", "France*"]
-states_missing = "* Parts are still missing in Thuringia: there is no terrain because the height server of the state is offline. For Sweden the building register and the orthophoto of Lantmäteriet are missing because the release for them has not been granted. France covers the mainland and Corsica, without the overseas territories."
+states_text = "freemapper knows the open geodata of all German states: buildings and land use from the cadastre, terrain model, aerial photos and surface model. OpenStreetMap comes on top. Outside Germany, Poland, Czechia, Austria, Switzerland, Liechtenstein, Great Britain and France (the mainland and Corsica) are usable. Great Britain uses official LiDAR and OpenStreetMap and has no aerial imagery. Sweden is a preview. The manual names the data sources of each country."
+states = ["Germany*", "Poland", "Czechia", "Austria", "Switzerland", "Liechtenstein", "Sweden*", "Great Britain", "France"]
+states_missing = "* Parts are still missing in Thuringia: there is no terrain because the height server of the state is offline. For Sweden the building register and the orthophoto of Lantmäteriet are missing because the release for them has not been granted."
 ai_title = "With an AI assistant"
 ai_text = "An AI assistant such as Claude or Codex can install and run freemapper, from the command line or as an MCP server. You say which map you need and for which place; the assistant sets up the project and makes the map. Its instructions are in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md)."
 free_title = "Free software"
