@@ -1,6 +1,6 @@
 """Turns the manuals and changelogs of one program (a checkout at its release tag) into Zola content.
 
-Usage: docs.py <checkout> <repo> <tag> <content dir> <static dir>
+Usage: docs.py <checkout> <repo> <tag> <content dir> <static dir> [<release date>]
 
 - docs/manual/{de,en}.md become content/handbuch/<repo>/: the section page holds the introduction, every chapter
   (a "## " heading) is a page of its own, German and English as translations.
@@ -8,6 +8,7 @@ Usage: docs.py <checkout> <repo> <tag> <content dir> <static dir>
 - Every heading keeps the anchor GitHub gives it, so links into the documents still work. Links within the manual
   point to the chapter page, links to the README and the changelog to the site's pages, other relative links to the
   file on GitHub at the release tag, and images are copied to static/handbuch-bilder/<repo>/.
+- With a release date (YYYY-MM-DD) every page carries it as `updated`, which the sitemap gives as `lastmod`.
 - Every page gets a description for search engines: a chapter its opening prose (see `summary`), a changelog a fixed
   sentence naming the program.
 """
@@ -161,8 +162,8 @@ class Manual:
 
 
 class Docs:
-    def __init__(self, checkout: Path, repo: str, tag: str, content: Path, static: Path):
-        self.checkout, self.repo, self.tag = checkout, repo, tag
+    def __init__(self, checkout: Path, repo: str, tag: str, content: Path, static: Path, updated: str = ""):
+        self.checkout, self.repo, self.tag, self.updated = checkout, repo, tag, updated
         self.content, self.static = content, static
         self.manuals = {lang: Manual(checkout / "docs/manual" / f"{lang}.md", lang) for lang in LANGS}
 
@@ -260,7 +261,7 @@ class Docs:
                     number, text = str(k), title
                 (out / f"k{k:02d}{suffix}.md").write_text(
                     front(text, "manual.html", self.repo, self.tag, weight=k, slug_=anchor, number=number,
-                          description=summary(m.lines, indices)) + body,
+                          description=summary(m.lines, indices), updated=self.updated) + body,
                     encoding="utf-8",
                 )
         images = [d for d in ("images", "img") if (self.checkout / "docs/manual" / d).is_dir()]
@@ -281,17 +282,19 @@ class Docs:
             title = self.repo
             (changes / f"{self.repo}{suffix}.md").write_text(
                 front(title, "changelog.html", self.repo, self.tag, weight=None,
-                      description=CHANGES[lang].format(repo=self.repo)), encoding="utf-8"
+                      description=CHANGES[lang].format(repo=self.repo), updated=self.updated), encoding="utf-8"
             )
             with open(changes / f"{self.repo}{suffix}.md", "a", encoding="utf-8") as f:
                 f.write(body)
 
 
 def front(title: str, template: str, repo: str, tag: str, weight, slug_: str | None = None, sort: bool = False,
-          number: str | None = None, description: str = "") -> str:
+          number: str | None = None, description: str = "", updated: str = "") -> str:
     lines = ["+++", f"title = {toml(title)}", f'template = "{template}"']
     if description:
         lines.append(f"description = {toml(description)}")
+    if updated:
+        lines.append(f"updated = {updated}")
     if weight is not None:
         lines.append(f"weight = {weight}")
     if slug_:
@@ -311,5 +314,8 @@ def toml(s: str) -> str:
 
 if __name__ == "__main__":
     checkout, repo, tag, content, static = sys.argv[1:6]
-    Docs(Path(checkout), repo, tag, Path(content), Path(static)).write()
+    updated = sys.argv[6][:10] if len(sys.argv) > 6 else ""
+    if updated and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
+        sys.exit(f"{repo}: the release date {sys.argv[6]!r} is no date")
+    Docs(Path(checkout), repo, tag, Path(content), Path(static), updated).write()
     print(f"{repo} {tag}: manual and changelog")

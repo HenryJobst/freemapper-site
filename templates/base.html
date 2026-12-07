@@ -17,13 +17,16 @@
 {%- if lang == "en" %}{% set locale = "en_GB" %}{% set other_locale = "de_DE" %}{% else %}{% set locale = "de_DE" %}{% set other_locale = "en_GB" %}{% endif %}
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
-{%- if config.extra.preview %}
+{%- if config.extra.preview or current.extra.noindex %}
 <meta name="robots" content="noindex">
 {%- endif %}
 <link rel="canonical" href="{{ current.permalink }}">
 {%- for t in current.translations %}
 <link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink }}">
 {%- endfor %}
+{%- for t in current.translations %}{% if t.lang == config.default_language %}
+<link rel="alternate" hreflang="x-default" href="{{ t.permalink }}">
+{%- endif %}{% endfor %}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ config.title }}">
 <meta property="og:locale" content="{{ locale }}">

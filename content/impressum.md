@@ -1,6 +1,9 @@
 +++
 title = "Impressum"
 description = "Impressum von freemapper.de mit den Angaben nach § 5 DDG und dem Kontakt zum Anbieter."
+
+[extra]
+noindex = true
 +++
 
 ## Angaben gemäß § 5 DDG

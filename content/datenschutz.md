@@ -1,6 +1,9 @@
 +++
 title = "Datenschutzerklärung"
 description = "Datenschutzerklärung von freemapper.de: keine Cookies, kein Tracking, keine Inhalte von Drittanbietern; Hosting bei GitHub Pages."
+
+[extra]
+noindex = true
 +++
 
 ## Verantwortlicher

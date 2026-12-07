@@ -7,9 +7,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 for repo in freemapper freemapper-print freemapper-courseplan; do
   tag=$(jq -r .tag "data/releases/${repo}.json")
+  date=$(jq -r .date "data/releases/${repo}.json")
   src="vendor/docs/${repo}"
   rm -rf "$src" "content/handbuch/${repo}" "static/handbuch-bilder/${repo}"
   git clone -q --depth 1 --branch "$tag" --filter=blob:none --sparse "https://github.com/HenryJobst/${repo}" "$src" 2>/dev/null
   git -C "$src" sparse-checkout set --no-cone '/docs/manual/' '/CHANGELOG.md' '/CHANGELOG.en.md'
-  python3 scripts/docs.py "$src" "$repo" "$tag" content static
+  python3 scripts/docs.py "$src" "$repo" "$tag" content static "$date"
 done
