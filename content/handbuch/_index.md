@@ -1,5 +1,6 @@
 +++
 title = "Handbuch"
+description = "Die Handbücher zu freemapper, freemapper-courseplan und freemapper-print, jeweils zur neuesten Version: Schritt für Schritt zur OL-Karte und was bei Fehlermeldungen zu tun ist."
 template = "docs-index.html"
 [extra]
 kind = "manual"

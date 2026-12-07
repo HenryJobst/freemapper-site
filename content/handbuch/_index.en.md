@@ -1,5 +1,6 @@
 +++
 title = "Manual"
+description = "The manuals of freemapper, freemapper-courseplan and freemapper-print, each for the newest version: step by step to an orienteering map, and what to do about error messages."
 template = "docs-index.html"
 [extra]
 kind = "manual"

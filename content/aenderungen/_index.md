@@ -1,5 +1,6 @@
 +++
 title = "Änderungen"
+description = "Die Änderungen an freemapper, freemapper-courseplan und freemapper-print, Version für Version, die neueste zuerst."
 template = "docs-index.html"
 [extra]
 kind = "changes"

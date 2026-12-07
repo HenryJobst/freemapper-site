@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- if page is defined %}{% set current = page %}{% else %}{% set current = section %}{% endif %}
-<title>{% if current.title and current.path != "/" and current.path != "/en/" %}{{ current.title }} · {% endif %}freemapper</title>
-<meta name="description" content="{% if current.description %}{{ current.description }}{% else %}{{ config.description }}{% endif %}">
+{#- The title names what the page is about first; pages of one program say which program and what kind of page they
+    are, so no two pages of a language share a title. #}
+{%- set home = current.path == "/" or current.path == "/en/" %}
+{%- if home %}{% set title = config.title ~ ": " ~ current.title %}
+{%- elif current.extra.number %}{% set title = current.title ~ " · " ~ trans(key="nav_manual", lang=lang) ~ " " ~ current.extra.repo %}
+{%- elif current.extra.repo and "/aenderungen/" in current.path %}{% set title = current.extra.repo ~ ": " ~ trans(key="changes", lang=lang) %}
+{%- elif current.extra.role %}{% set title = current.title ~ ": " ~ current.extra.role %}
+{%- else %}{% set title = current.title %}{% endif %}
+{%- if "freemapper" not in title %}{% set title = title ~ " · " ~ config.title %}{% endif %}
+{%- if current.description %}{% set description = current.description %}{% else %}{% set description = config.description %}{% endif %}
+{%- if lang == "en" %}{% set locale = "en_GB" %}{% set other_locale = "de_DE" %}{% else %}{% set locale = "de_DE" %}{% set other_locale = "en_GB" %}{% endif %}
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
 {%- if config.extra.preview %}
 <meta name="robots" content="noindex">
 {%- endif %}
@@ -13,6 +24,19 @@
 {%- for t in current.translations %}
 <link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink }}">
 {%- endfor %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:locale" content="{{ locale }}">
+<meta property="og:locale:alternate" content="{{ other_locale }}">
+<meta property="og:url" content="{{ current.permalink }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ get_url(path='images/og-viktoriapark.jpg') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ trans(key='og_image_alt', lang=lang) }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- block head %}{% endblock head %}
 <link rel="preload" href="{{ get_url(path='fonts/InterVariable.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ get_url(path='css/site.css', cachebust=true) }}">
 <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">

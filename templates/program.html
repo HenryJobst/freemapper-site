@@ -1,4 +1,17 @@
 {% extends "base.html" %}
+{% block head %}
+{%- set r = load_data(path="data/releases/" ~ page.extra.repo ~ ".json") %}
+{%- set_global os = "" %}
+{%- for system in ["Windows", "macOS", "Linux"] %}
+  {%- set needle = "-" ~ system | lower ~ "-" %}
+  {%- set_global hit = false %}
+  {%- for a in r.assets %}{% if needle in a.name %}{% set_global hit = true %}{% endif %}{% endfor %}
+  {%- if hit %}{% if os %}{% set_global os = os ~ ", " %}{% endif %}{% set_global os = os ~ system %}{% endif %}
+{%- endfor %}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": {{ page.title | json_encode | safe }}, "description": {{ page.description | json_encode | safe }}, "url": {{ page.permalink | json_encode | safe }}, "applicationCategory": "DesignApplication", "operatingSystem": {{ os | json_encode | safe }}, "softwareVersion": {{ r.tag | replace(from="v", to="") | json_encode | safe }}, "downloadUrl": {{ r.url | json_encode | safe }}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+</script>
+{% endblock head %}
 {% block content %}
 {% set repo = page.extra.repo %}
 {% set r = load_data(path="data/releases/" ~ repo ~ ".json") %}
