@@ -48,6 +48,12 @@ def slug(text: str) -> str:
     return text.replace(" ", "-")
 
 
+def prose(text: str) -> str:
+    """`plain`, but a code span keeps what looks like a tag (`<name>.ocd` stays `<name>.ocd`)."""
+    text = re.sub(r"`([^`]*)`", lambda m: m[1].replace("<", "\0").replace(">", "\1"), text)
+    return plain(text).replace("\0", "<").replace("\1", ">")
+
+
 def summary(lines: list[str], indices) -> str:
     """The opening prose among `indices` as plain text, cut at a word to fit a meta description.
 
@@ -87,7 +93,7 @@ def summary(lines: list[str], indices) -> str:
             text = listed[1]
         current.append(text)
     close()
-    texts = [plain(" ".join(block)) for _, block in blocks]
+    texts = [prose(" ".join(block)) for _, block in blocks]
     kept = [t for k, t in enumerate(texts)
             if not (t.endswith(":") and (k + 1 == len(blocks) or blocks[k + 1][0]))]
     text = ""
