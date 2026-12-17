@@ -3,7 +3,7 @@ title = "Orienteering maps from open data"
 template = "index.html"
 
 [extra]
-lead = "The freemapper suite draws the starting point of an orienteering map from official geodata and from OpenStreetMap, sets the courses and prints the map sheets. It works in Germany and in eleven other countries and regions, from Poland to Portugal. Free software for Windows, macOS and Linux."
+lead = "The freemapper suite draws the starting point of an orienteering map from official geodata and from OpenStreetMap, sets the courses and prints the map sheets. It works in Germany and in eleven other countries and regions. Free software for Windows, macOS and Linux."
 cta_download = "Download freemapper"
 cta_examples = "See the examples"
 examples_url = "https://github.com/HenryJobst/freemapper/blob/main/examples/README.en.md"
