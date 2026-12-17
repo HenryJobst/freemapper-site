@@ -3,7 +3,7 @@ title = "Orienteering maps from open data"
 template = "index.html"
 
 [extra]
-lead = "The freemapper suite draws the starting point of an orienteering map from the official geodata of the German states and from OpenStreetMap, sets the courses and prints the map sheets. Free software for Windows, macOS and Linux."
+lead = "The freemapper suite draws the starting point of an orienteering map from official geodata and from OpenStreetMap, sets the courses and prints the map sheets. It works in Germany and in eleven other countries and regions, from Poland to Portugal. Free software for Windows, macOS and Linux."
 cta_download = "Download freemapper"
 cta_examples = "See the examples"
 examples_url = "https://github.com/HenryJobst/freemapper/blob/main/examples/README.en.md"
@@ -11,7 +11,7 @@ image_alt = "Training map of Viktoriapark in Berlin-Kreuzberg: buildings grey, p
 image_caption = "Training map of Viktoriapark, Berlin-Kreuzberg, sprint 1:4000. freemapper made it from open data; click for the PDF to print."
 programs_title = "How the programs work together"
 steps = [
-  { repo = "freemapper", text = "makes the starting point of the map from the data of the state." },
+  { repo = "freemapper", text = "makes the starting point of the map from the official data of the country." },
   { text = "Mapping goes on in OpenOrienteering Mapper or OCAD and in the terrain." },
   { repo = "freemapper-courseplan", text = "sets the courses on the finished map." },
   { repo = "freemapper-print", text = "prints one map sheet per course." },
