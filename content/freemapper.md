@@ -6,7 +6,7 @@ description = "freemapper macht aus offenen Geodaten den Ausgangsstand einer OL-
 [extra]
 repo = "freemapper"
 role = "Der Ausgangsstand der Karte"
-lead = "freemapper macht aus den offenen Geodaten eines Bundeslandes und aus OpenStreetMap ein Startprojekt für eine OL-Karte. Was die Daten sicher zeigen, ist schon gezeichnet; alles andere liegt als Vorlage oder Kandidat bereit."
+lead = "freemapper macht aus den offenen Geodaten eines Landes (Deutschland, Polen, Österreich, Schweiz, Frankreich, Spanien und weitere) und aus OpenStreetMap ein Startprojekt für eine OL-Karte. Was die Daten sicher zeigen, ist schon gezeichnet; alles andere liegt als Vorlage oder Kandidat bereit."
 +++
 
 ## Was es macht

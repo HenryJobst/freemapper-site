@@ -6,7 +6,7 @@ description = "freemapper makes the starting point of an orienteering map for Op
 [extra]
 repo = "freemapper"
 role = "The starting point of the map"
-lead = "freemapper turns the open geodata of a German state and OpenStreetMap into a starter project for an orienteering map. What the data show reliably is drawn already; everything else is ready as a template or a candidate."
+lead = "freemapper turns the open geodata of a country (Germany, Poland, Austria, Switzerland, France, Spain and more) and OpenStreetMap into a starter project for an orienteering map. What the data show reliably is drawn already; everything else is ready as a template or a candidate."
 +++
 
 ## What it makes

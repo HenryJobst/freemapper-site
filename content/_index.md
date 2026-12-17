@@ -3,7 +3,7 @@ title = "Orientierungslaufkarten aus offenen Daten"
 template = "index.html"
 
 [extra]
-lead = "Die freemapper-Suite zeichnet aus amtlichen Geodaten der Bundesländer und aus OpenStreetMap den Ausgangsstand einer OL-Karte, legt die Bahnen und druckt die Kartenblätter. Freie Software für Windows, macOS und Linux."
+lead = "Die freemapper-Suite zeichnet aus amtlichen Geodaten und aus OpenStreetMap den Ausgangsstand einer OL-Karte, legt die Bahnen und druckt die Kartenblätter. Sie arbeitet in Deutschland und in zwölf weiteren Ländern und Regionen, von Polen bis Portugal. Freie Software für Windows, macOS und Linux."
 cta_download = "freemapper herunterladen"
 cta_examples = "Beispiele ansehen"
 examples_url = "https://github.com/HenryJobst/freemapper/blob/main/examples/README.md"
@@ -11,7 +11,7 @@ image_alt = "Trainingskarte des Viktoriaparks in Berlin-Kreuzberg: Gebäude grau
 image_caption = "Trainingskarte Viktoriapark, Berlin-Kreuzberg, Sprint 1:4000. freemapper hat sie aus offenen Daten erzeugt; ein Klick öffnet das PDF zum Drucken."
 programs_title = "So arbeiten die Programme zusammen"
 steps = [
-  { repo = "freemapper", text = "erzeugt aus den Daten des Bundeslandes den Ausgangsstand der Karte." },
+  { repo = "freemapper", text = "erzeugt aus den amtlichen Daten des Landes den Ausgangsstand der Karte." },
   { text = "Kartiert wird weiter in OpenOrienteering Mapper oder OCAD und im Gelände." },
   { repo = "freemapper-courseplan", text = "legt die Bahnen auf der fertigen Karte." },
   { repo = "freemapper-print", text = "druckt ein Kartenblatt je Bahn." },
