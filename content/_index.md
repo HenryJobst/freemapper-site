@@ -3,7 +3,7 @@ title = "Orientierungslaufkarten aus offenen Daten"
 template = "index.html"
 
 [extra]
-lead = "Die freemapper-Suite zeichnet aus amtlichen Geodaten und aus OpenStreetMap den Ausgangsstand einer OL-Karte, legt die Bahnen und druckt die Kartenblätter. Sie arbeitet in Deutschland und in elf weiteren Ländern und Regionen, von Polen bis Portugal. Freie Software für Windows, macOS und Linux."
+lead = "Die freemapper-Suite zeichnet aus amtlichen Geodaten und aus OpenStreetMap den Ausgangsstand einer OL-Karte, legt die Bahnen und druckt die Kartenblätter. Sie arbeitet in Deutschland und in elf weiteren Ländern und Regionen. Freie Software für Windows, macOS und Linux."
 cta_download = "freemapper herunterladen"
 cta_examples = "Beispiele ansehen"
 examples_url = "https://github.com/HenryJobst/freemapper/blob/main/examples/README.md"
