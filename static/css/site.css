@@ -286,3 +286,11 @@ header.site nav a[aria-current] { color: var(--accent); }
 /* Wide manual tables scroll inside their own box, and long inline code (paths, settings) wraps instead of leaving the page. */
 .prose table { display: block; max-width: 100%; overflow-x: auto; }
 :not(pre) > code { overflow-wrap: anywhere; }
+
+/* A long German title word must not push the hero column past its padding: the column may shrink and the word may hyphenate. */
+.hero-grid > *, .hero-text { min-width: 0; }
+h1 { hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 40rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: clamp(1.75rem, 8vw, 2.1rem); }
+}
