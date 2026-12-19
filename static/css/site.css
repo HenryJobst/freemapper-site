@@ -282,3 +282,7 @@ header.site nav a[aria-current] { color: var(--accent); }
 
 /* Keeps the last word and the arrow of a link together, so the arrow never wraps alone. */
 .nw { white-space: nowrap; }
+
+/* Wide manual tables scroll inside their own box, and long inline code (paths, settings) wraps instead of leaving the page. */
+.prose table { display: block; max-width: 100%; overflow-x: auto; }
+:not(pre) > code { overflow-wrap: anywhere; }
