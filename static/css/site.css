@@ -190,8 +190,14 @@ pre { background: var(--bar); border: 1px solid var(--line); border-radius: 8px;
 .download { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 
 @media (max-width: 52rem) {
-  .downloads thead th:nth-child(4), .downloads td:nth-child(4) { display: none; }
-  .downloads td a { word-break: break-all; }
+  /* One block per system: name and size on the first line, the file below it on its own full-width line. */
+  .downloads thead { display: none; }
+  .downloads, .downloads tbody { display: block; }
+  .downloads tr { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+  .downloads th, .downloads td { border: 0; padding: 0; }
+  .downloads td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; font-size: 0.9rem; overflow-wrap: anywhere; }
+  .downloads td.num { grid-column: 2; grid-row: 1; padding: 0; }
+  .downloads td:nth-child(4) { display: none; }
 }
 
 /* Gallery */
