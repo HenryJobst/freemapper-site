@@ -15,6 +15,8 @@ external_links_no_referrer = true
 
 [link_checker]
 skip_anchor_prefixes = ["https://github.com/"]
+# The changelog of freemapper-courseplan v0.18.1 links an example file that the tag does not hold; a tag cannot change.
+skip_prefixes = ["https://github.com/HenryJobst/freemapper-courseplan/blob/v0.18.1/examples/luebeck-sprint/"]
 
 [extra]
 github = "https://github.com/HenryJobst"
