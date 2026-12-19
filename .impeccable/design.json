@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T00:00:00Z",
+  "title": "Design System: freemapper.de",
+  "extensions": {
+    "colorMeta": {
+      "map-blue": {
+        "role": "primary",
+        "displayName": "Map Blue",
+        "canonical": "#0b6bcb"
+      },
+      "control-orange": {
+        "role": "secondary",
+        "displayName": "Control Orange",
+        "canonical": "#f07800"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fafafa"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Seitentitel."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Fließtext, höchstens 46 rem breit."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hero-map",
+        "value": "0 12px 32px rgb(0 0 0 / 0.14)",
+        "purpose": "Kartenbild im Hero."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 6px 20px rgb(0 0 0 / 0.12)",
+        "purpose": "Verlinkte Karte unter Zeiger oder Fokus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "quick",
+        "value": "0.15s",
+        "purpose": "Zeiger-Übergänge von Knöpfen und Karten; bei prefers-reduced-motion aus."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "40rem"
+      },
+      {
+        "name": "single-column",
+        "value": "52rem"
+      },
+      {
+        "name": "manual",
+        "value": "60rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Hauptaktion, etwa Herunterladen.",
+      "html": "<a class=\"ds-btn\" href=\"#\">freemapper herunterladen</a>",
+      "css": ".ds-btn{display:inline-block;padding:.6rem 1.15rem;border-radius:8px;background:#0b6bcb;color:#fff;font:600 1rem Inter,system-ui,sans-serif;text-decoration:none;border:1px solid #0b6bcb}.ds-btn:hover{filter:brightness(1.08)}.ds-btn:focus-visible{outline:3px solid #0b6bcb;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Zweite Aktion neben dem Hauptknopf.",
+      "html": "<a class=\"ds-btn2\" href=\"#\">Beispiele ansehen</a>",
+      "css": ".ds-btn2{display:inline-block;padding:.6rem 1.15rem;border-radius:8px;background:transparent;color:#0b6bcb;font:600 1rem Inter,system-ui,sans-serif;text-decoration:none;border:1px solid #0b6bcb}.ds-btn2:focus-visible{outline:3px solid #0b6bcb;outline-offset:2px}"
+    },
+    {
+      "name": "Program Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Programm mit Rolle und Text; ganz klickbar.",
+      "html": "<article class=\"ds-card\"><h3>freemapper</h3><p class=\"r\">Der Ausgangsstand der Karte</p><p>Zeichnet Gebäude, Wege und alles, was die Daten sicher zeigen.</p></article>",
+      "css": ".ds-card{background:#fff;border:1px solid #c8c8cc;border-radius:10px;padding:1.4rem 1.5rem;font:1rem/1.6 Inter,system-ui,sans-serif;color:#1d1d1f;max-width:22rem}.ds-card h3{margin:0 0 .25rem;font-size:1.2rem;letter-spacing:-.02em}.ds-card .r{margin:0 0 .75rem;color:#0b6bcb;font-weight:600}.ds-card:hover{border-color:#0b6bcb;box-shadow:0 6px 20px rgb(0 0 0/.12)}"
+    },
+    {
+      "name": "State Chip",
+      "kind": "chip",
+      "refersTo": "state-chip",
+      "description": "Land in der Länderliste.",
+      "html": "<span class=\"ds-chip\">Schweden*</span>",
+      "css": ".ds-chip{display:inline-block;border:1px solid #c8c8cc;border-radius:999px;padding:.2rem .8rem;background:#fff;color:#1d1d1f;font:.95rem Inter,system-ui,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Das Kartenblatt",
+    "overview": "Die Seite ist ein ruhiges Blatt, auf dem die Karte den Vorrang hat.",
+    "keyCharacteristics": [
+      "Flache Flächen, Haarlinien",
+      "Ein Akzent (Blau), Orange nur als Wegmarke",
+      "Inter als einzige Schrift",
+      "Echte Kartenbilder",
+      "Hell und dunkel gleichberechtigt"
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Blau steht nur für etwas, das man anklicken oder das gerade aktiv ist. Orange erscheint nie auf Flächen, die man bedient.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do Karten zeigen, wo man etwas erklärt",
+      "Do Blau nur für Handlung und aktiven Zustand"
+    ],
+    "donts": [
+      "Don't einen Balken an einer Kante eines Kastens setzen",
+      "Don't Eyebrows über Überschriften stellen",
+      "Don't Schatten als Schmuck verwenden"
+    ]
+  }
+}
