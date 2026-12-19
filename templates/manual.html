@@ -5,12 +5,14 @@
 {% set gh = config.extra.github ~ "/" ~ page.extra.repo %}
 <div class="wrap manual-grid">
   <nav class="manual-nav" aria-label="{{ trans(key='manual_chapters', lang=lang) }}">
-    <p><a href="{{ s.permalink }}">{{ s.title }}</a></p>
+    <details open>
+    <summary>{{ s.title }}</summary>
     <ol>
       {%- for p in s.pages %}
       <li{% if p.permalink == page.permalink %} aria-current="page"{% endif %}><a href="{{ p.permalink }}">{{ p.title }}</a></li>
       {%- endfor %}
     </ol>
+    </details>
   </nav>
   <article class="manual">
     <p class="crumbs"><a href="{{ get_url(path='@/handbuch/_index.md', lang=lang) }}">{{ trans(key="nav_manual", lang=lang) }}</a> › <a href="{{ s.permalink }}">{{ page.extra.repo }}</a></p>
@@ -23,4 +25,8 @@
     <p class="meta">{{ trans(key="manual_version", lang=lang) }} {{ page.extra.tag }} · <a href="{{ gh }}/blob/{{ page.extra.tag }}/docs/manual/{{ lang }}.md">{{ trans(key="manual_source", lang=lang) }}</a></p>
   </article>
 </div>
+<script>
+// The chapter list is open on wide screens and folded on narrow ones, so a phone shows the chapter first.
+if (matchMedia("(max-width: 60rem)").matches) document.querySelector(".manual-nav details").open = false;
+</script>
 {% endblock content %}

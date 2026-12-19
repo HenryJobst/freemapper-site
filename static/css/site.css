@@ -217,9 +217,8 @@ pre { background: var(--bar); border: 1px solid var(--line); border-radius: 8px;
 .manual { padding-top: 2.5rem; padding-bottom: 3.5rem; min-width: 0; }
 .manual-grid { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 3rem; align-items: start; }
 .manual-nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding-top: 2.5rem; font-size: 0.9rem; }
-.manual-nav p { font-weight: 700; margin: 0 0 0.5rem; }
-.manual-nav p a { color: var(--fg); text-decoration: none; }
-.manual-nav ol { margin: 0; padding-left: 1.4rem; }
+.manual-nav summary { font-weight: 700; margin: 0 0 0.5rem; cursor: pointer; }
+.manual-nav ol { margin: 0; padding-left: 2rem; }
 .manual-nav li { margin: 0.3rem 0; color: var(--muted); }
 .manual-nav a { color: var(--muted); text-decoration: none; }
 .manual-nav a:hover { color: var(--accent); }
