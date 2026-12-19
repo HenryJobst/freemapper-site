@@ -264,7 +264,7 @@ header.site nav a[aria-current] { color: var(--accent); }
 @media (max-width: 40rem) {
   header.site .bar { gap: 0.5rem 1rem; padding-top: 0.6rem; padding-bottom: 0.6rem; min-height: 0; }
   header.site nav { order: 3; width: 100%; gap: 0.5rem 1.1rem; margin-left: 0; }
-  header.site nav .button { margin-left: auto; }
+  header.site nav .button { display: none; } /* the hero has the same button */
   header.site .lang { margin-left: auto; }
   .hero { padding-top: 2rem; }
   .lead { font-size: 1.1rem; }
