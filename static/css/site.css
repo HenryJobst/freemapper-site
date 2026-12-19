@@ -318,3 +318,35 @@ main { min-height: 60vh; }
 .example .pdfs a:first-child { font-weight: 600; font-size: 1rem; }
 .example .pdfs a:not(:first-child) { color: var(--muted); font-size: 0.85rem; }
 .example .pdfs a:not(:first-child):hover { color: var(--accent); }
+
+/* Layout-Runde: Kopf der Programmseiten mit Seitenspalte */
+.program-head.has-aside { max-width: none; }
+.head-aside { margin-top: 1.5rem; }
+.head-aside .ver { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
+.head-aside .links { margin: 0 0 0.75rem; }
+.head-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.head-links a { display: inline-block; padding: 0.3rem 0; }
+@media (min-width: 60rem) {
+  .program-head.has-aside { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 18rem); gap: 3rem; align-items: start; justify-content: space-between; }
+  .head-aside { margin-top: 0.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.4rem; }
+  .head-aside .button { display: block; text-align: center; }
+  .head-links { flex-direction: column; }
+}
+/* Beispiele: Einleitung in zwei Spalten, die Nebenbemerkung rechts */
+@media (min-width: 60rem) {
+  .gallery > .program-head { max-width: none; display: grid; grid-template-columns: minmax(0, 42rem) minmax(0, 20rem); gap: 0.5rem 3rem; justify-content: space-between; align-items: start; }
+  .gallery > .program-head h1 { grid-column: 1 / -1; }
+  .gallery > .program-head p:nth-of-type(2) { grid-column: 2; grid-row: 2; margin-top: 0; font-size: 0.95rem; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; }
+  .gallery > .program-head p:nth-of-type(1) { grid-column: 1; grid-row: 2; margin-top: 0; }
+}
+/* Schrittfolge: kleinere Ziffern, Verbindungslinie */
+.steps li { position: relative; }
+.steps li::before { width: 1.75rem; height: 1.75rem; line-height: 1.75rem; font-size: 0.9rem; position: relative; z-index: 1; }
+@media (min-width: 52rem) {
+  .steps li:not(:last-child)::after { content: ""; position: absolute; top: 1.125rem; left: 2.25rem; right: 0.25rem; height: 1px; background: var(--line); }
+}
+/* Chips flacher als die Karten */
+.states li { background: transparent; font-size: 0.9rem; }
+/* Handbuch-Karten als anklickbare Karten */
+.card.linked h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.card.linked:hover h2 a { color: var(--accent); }
