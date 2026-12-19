@@ -40,7 +40,7 @@
       <p class="role">{{ p.role }}</p>
       <p>{{ p.text }}</p>
       {%- if p.state %}<p class="state">{{ p.state }}</p>{% endif %}
-      <p class="more"><a href="{{ url }}">{{ trans(key="card_more", lang=lang) }} {{ p.repo }} <span aria-hidden="true">→</span></a></p>
+      <p class="more"><a href="{{ url }}">{{ trans(key="card_more", lang=lang) }} <span class="nw">{{ p.repo }} <span aria-hidden="true">→</span></span></a></p>
     </article>
     {%- endfor %}
   </div>
