@@ -307,7 +307,7 @@ h1 { hyphens: auto; overflow-wrap: break-word; }
 
 /* Kontrast: Akzent auf dem grauen Balkengrund unter 4,5:1 */
 a.button.secondary { color: var(--accent-text); }
-#international > p { max-width: 42rem; }
+#international > p, #mtbo > p { max-width: 42rem; }
 .prose h3 { margin: 1.75rem 0 0.4rem; }
 .prose a { color: var(--accent-text); }
 

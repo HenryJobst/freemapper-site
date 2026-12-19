@@ -12,6 +12,7 @@
       {%- for kind in ["sprint", "forest", "international"] %}
       <li><a href="#{{ kind }}">{{ trans(key="examples_" ~ kind, lang=lang) }}</a> <span>{{ data[kind] | length }}</span></li>
       {%- endfor %}
+      <li><a href="#mtbo">{{ trans(key="examples_mtbo", lang=lang) }}</a> <span>1</span></li>
     </ul>
   </nav>
   {%- for kind in ["sprint", "forest", "international"] %}
@@ -43,5 +44,27 @@
     </div>
   </section>
   {%- endfor %}
+  {%- set mtbo = src ~ "mtbo-preview/" %}
+  <section id="mtbo">
+    <h2>{{ trans(key="examples_mtbo", lang=lang) }}</h2>
+    <p>{{ trans(key="examples_mtbo_text", lang=lang) }}</p>
+    <div class="examples">
+      <article class="example">
+        <a class="thumb" href="{{ get_url(path='images/mtbo-preview.webp') }}">
+          <img src="{{ get_url(path='images/mtbo-preview-thumb.webp') }}" alt="{{ trans(key='examples_alt', lang=lang) }} {{ trans(key='examples_mtbo_title', lang=lang) }}" loading="lazy" width="480" height="576">
+        </a>
+        <div class="example-text">
+          <p class="state">{{ trans(key="examples_mtbo_state", lang=lang) }}</p>
+          <h3>{{ trans(key="examples_mtbo_title", lang=lang) }}</h3>
+          <p>{{ trans(key="examples_mtbo_desc", lang=lang) }}</p>
+          <p class="pdfs">
+            <a href="{{ mtbo }}mtbo-preview-training.pdf">{{ trans(key="examples_pdf_training", lang=lang) }}</a>
+            <a href="{{ mtbo }}mtbo-preview-candidates.pdf">{{ trans(key="examples_pdf_check", lang=lang) }}</a>
+            <a href="{{ mtbo }}">{{ trans(key="examples_project", lang=lang) }}</a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
 </article>
 {% endblock content %}
