@@ -46,6 +46,9 @@
   <section id="download" class="download">
     <h2>{{ trans(key="download_title", lang=lang) }}</h2>
     <p>{{ trans(key="download_version", lang=lang) }} <a href="{{ r.url }}">{{ r.tag }}</a>, {{ r.date | date(format=date_format, locale=locale) }}.</p>
+    {%- if r.assets | length == 0 %}
+    <p>{{ trans(key="download_none", lang=lang) }} <a href="{{ r.url }}">{{ r.tag }}</a></p>
+    {%- else %}
     <table class="downloads">
       <thead><tr><th>{{ trans(key="system", lang=lang) }}</th><th>{{ trans(key="file", lang=lang) }}</th><th class="num">{{ trans(key="size", lang=lang) }}</th><th>SHA-256</th></tr></thead>
       <tbody>
@@ -56,12 +59,13 @@
           <th scope="row">{{ trans(key="plat_" ~ p, lang=lang) }}</th>
           <td><a href="{{ a.url }}">{{ a.name }}</a></td>
           <td class="num">{{ (a.size / 1000000) | round | int }} MB</td>
-          <td><code class="hash">{{ a.sha256 }}</code></td>
+          <td>{% if a.sha256 %}<code class="hash">{{ a.sha256 }}</code>{% endif %}</td>
         </tr>
         {%- endif %}{% endfor %}
       {%- endfor %}
       </tbody>
     </table>
+    {%- endif %}
     <p class="note">{{ trans(key="download_note", lang=lang) }} <a href="{{ gh }}/releases">{{ trans(key="all_releases", lang=lang) }}</a></p>
   </section>
 </article>

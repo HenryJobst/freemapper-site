@@ -350,3 +350,14 @@ main { min-height: 60vh; }
 /* Handbuch-Karten als anklickbare Karten */
 .card.linked h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
 .card.linked:hover h2 a { color: var(--accent); }
+
+/* Härtung: eigene 404-Seite, Druck, erzwungene Farben */
+.not-found { padding-top: 5rem; padding-bottom: 5rem; min-height: 60vh; }
+@media print {
+  header.site, footer.site, .manual-nav, .skip { display: none; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
+}
+@media (forced-colors: active) {
+  .button, .card.linked { border: 1px solid ButtonText; }
+}
