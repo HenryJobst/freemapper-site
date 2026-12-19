@@ -20,8 +20,8 @@
 {% if lang == "en" %}{% set date_format = "d MMMM y" %}{% set locale = "en_GB" %}{% else %}{% set date_format = "d. MMMM y" %}{% set locale = "de_DE" %}{% endif %}
 <article class="wrap program">
   <header class="program-head">
-    <p class="kicker">{{ page.extra.role }}</p>
     <h1>{{ page.title }}</h1>
+    <p class="role">{{ page.extra.role }}</p>
     <p class="lead">{{ page.extra.lead }}</p>
     <p class="links">
       <a class="button" href="#download">{{ trans(key="download_button", lang=lang) }} {{ r.tag }}</a>

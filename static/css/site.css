@@ -172,7 +172,9 @@ footer.site a { color: var(--muted); }
 /* Program pages */
 .program { padding-top: 3rem; padding-bottom: 3.5rem; }
 .program-head { max-width: 46rem; margin-bottom: 2rem; }
-.kicker { color: var(--accent); font-weight: 600; margin: 0 0 0.25rem; }
+.program-head h1 { margin-bottom: 0.4rem; }
+.program-head .role { color: var(--accent); font-weight: 600; font-size: 1.2rem; margin: 0 0 1rem; }
+.program-head .lead { max-width: 42rem; }
 .program-head .links { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; margin-top: 1.5rem; }
 .prose { max-width: 46rem; }
 .prose h2 { margin-top: 2.5rem; }
@@ -233,13 +235,42 @@ pre { background: var(--bar); border: 1px solid var(--line); border-radius: 8px;
 header.site .gh { display: inline-flex; color: var(--fg); }
 header.site .gh:hover { color: var(--accent); }
 
-.status-notice { border: 1px solid var(--line); border-left: 4px solid #b26a00; border-radius: 6px; background: var(--card); padding: 0.75rem 1rem; margin: 1.25rem 0; }
+.status-notice { border: 1px solid #b26a00; border-radius: 6px; background: color-mix(in srgb, #b26a00 10%, var(--card)); padding: 0.75rem 1rem; margin: 1.25rem 0; }
 .status-notice h2 { font-size: 1rem; margin: 0 0 0.25rem; }
 .status-notice p { margin: 0; }
 
 /* Layers of the example map */
 .layers h3 { margin: 1.5rem 0 0.6rem; font-size: 1rem; color: var(--muted); }
-.layer-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.layer-grid li { width: 4cm; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem; line-height: 1.25; }
-.layer-grid a { display: block; width: 4cm; height: 4cm; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--map-bg); }
+.layer-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 0.75rem 0.6rem; }
+.layer-grid li { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem; line-height: 1.25; }
+.layer-grid a { display: block; aspect-ratio: 1; width: 100%; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--map-bg); }
 .layer-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Refinements */
+::selection { background: var(--sel); color: var(--on-accent); }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.block > p, .two p { max-width: 46rem; }
+.hero { padding: 3rem 0 2.75rem; }
+.hero-text h1 { margin-bottom: 1.25rem; }
+.block { padding-top: 4rem; }
+.block h2 { margin-bottom: 0.75rem; }
+.states li { white-space: nowrap; }
+.states-note, .block > .note { font-size: 0.9rem; max-width: 52rem; line-height: 1.55; }
+.card p:not(.role):not(.state):not(.more) { max-width: 38ch; }
+.button { transition: filter 0.15s, transform 0.15s; }
+.button:active { transform: translateY(1px); }
+.hero-map a { display: block; border-radius: 10px; }
+header.site nav a[aria-current] { color: var(--accent); }
+
+@media (max-width: 40rem) {
+  header.site .bar { gap: 0.5rem 1rem; padding-top: 0.6rem; padding-bottom: 0.6rem; min-height: 0; }
+  header.site nav { order: 3; width: 100%; gap: 0.5rem 1.1rem; margin-left: 0; }
+  header.site nav .button { display: none; } /* the hero has the same button */
+  header.site .lang { margin-left: auto; }
+  .hero { padding-top: 2rem; }
+  .lead { font-size: 1.1rem; }
+  .actions .button { flex: 1 1 100%; text-align: center; }
+  .block { padding-top: 3rem; }
+  .steps { grid-template-columns: 1fr; }
+}
