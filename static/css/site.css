@@ -279,3 +279,6 @@ header.site nav a[aria-current] { color: var(--accent); }
   .block { padding-top: 3rem; }
   .steps { grid-template-columns: 1fr; }
 }
+
+/* Keeps the last word and the arrow of a link together, so the arrow never wraps alone. */
+.nw { white-space: nowrap; }
