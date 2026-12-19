@@ -314,3 +314,7 @@ header.site .gh { padding: 0.3rem; margin: -0.3rem; }
 .hero-map a:hover img, .hero-map a:focus-visible img { box-shadow: 0 16px 40px rgb(0 0 0 / 0.24); }
 .hero-map a:focus-visible { outline-offset: 4px; }
 main { min-height: 60vh; }
+/* Beispielkarten: ein Hauptlink (Trainingskarte), der Rest zurückgenommen */
+.example .pdfs a:first-child { font-weight: 600; font-size: 1rem; }
+.example .pdfs a:not(:first-child) { color: var(--muted); font-size: 0.85rem; }
+.example .pdfs a:not(:first-child):hover { color: var(--accent); }
