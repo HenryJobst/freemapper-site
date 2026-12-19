@@ -73,6 +73,7 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
 h1 { font-size: clamp(2.1rem, 4.5vw, 3.25rem); margin: 0 0 1rem; }
 h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0 0 1rem; }
 h3 { font-size: 1.2rem; margin: 0 0 0.25rem; }
+.card h2 { font-size: 1.2rem; margin: 0 0 0.25rem; }
 
 code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
 table { font-variant-numeric: tabular-nums; border-collapse: collapse; }
@@ -132,8 +133,8 @@ header.site .button { padding: 0.4rem 0.9rem; }
 
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.4rem 1.5rem; }
-.card h3 a { color: var(--fg); text-decoration: none; }
-.card h3 a:hover { color: var(--accent); }
+.card h2 a, .card h3 a { color: var(--fg); text-decoration: none; }
+.card h2 a:hover, .card h3 a:hover { color: var(--accent); }
 .card .role { margin: 0 0 0.75rem; color: var(--accent); font-weight: 600; }
 .card p { margin: 0 0 0.75rem; }
 .card .state { font-size: 0.875rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 0.6rem; margin: 0 0 0.75rem; }
@@ -150,7 +151,7 @@ header.site .button { padding: 0.4rem 0.9rem; }
 .note { color: var(--muted); }
 
 /* Text pages */
-article.prose { max-width: 46rem; padding-top: 3rem; padding-bottom: 3.5rem; }
+article.prose { max-width: 42rem; padding-top: 3rem; padding-bottom: 3.5rem; }
 
 /* Footer */
 footer.site { border-top: 1px solid var(--line); background: var(--bar); color: var(--muted); font-size: 0.9rem; padding: 1.75rem 0; }
@@ -171,12 +172,12 @@ footer.site a { color: var(--muted); }
 
 /* Program pages */
 .program { padding-top: 3rem; padding-bottom: 3.5rem; }
-.program-head { max-width: 46rem; margin-bottom: 2rem; }
+.program-head { max-width: 42rem; margin-bottom: 2rem; }
 .program-head h1 { margin-bottom: 0.4rem; }
 .program-head .role { color: var(--accent); font-weight: 600; font-size: 1.2rem; margin: 0 0 1rem; }
-.program-head .lead { max-width: 42rem; }
+.program-head .lead { max-width: 40rem; }
 .program-head .links { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; margin-top: 1.5rem; }
-.prose { max-width: 46rem; }
+.prose { max-width: 42rem; }
 .prose h2 { margin-top: 2.5rem; }
 .prose li { margin-bottom: 0.35rem; }
 .prose table, .downloads { width: 100%; margin: 1rem 0; font-size: 0.95rem; }
@@ -226,7 +227,7 @@ pre { background: var(--bar); border: 1px solid var(--line); border-radius: 8px;
 .crumbs { font-size: 0.9rem; color: var(--muted); margin: 0 0 0.75rem; }
 .crumbs a { color: var(--muted); }
 .meta { font-size: 0.85rem; color: var(--muted); }
-.manual .prose { max-width: 48rem; }
+.manual .prose { max-width: 42rem; }
 .manual .prose img { max-width: 100%; height: auto; border-radius: 6px; }
 .manual .prose blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(--accent); color: var(--muted); }
 .chapters li { margin: 0.4rem 0; }
@@ -255,13 +256,13 @@ header.site .gh:hover { color: var(--accent); }
 ::selection { background: var(--sel); color: var(--on-accent); }
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
-.block > p, .two p { max-width: 46rem; }
+.block > p, .two p { max-width: 42rem; }
 .hero { padding: 3rem 0 2.75rem; }
 .hero-text h1 { margin-bottom: 1.25rem; }
 .block { padding-top: 4rem; }
 .block h2 { margin-bottom: 0.75rem; }
 .states li { white-space: nowrap; }
-.states-note, .block > .note { font-size: 0.9rem; max-width: 52rem; line-height: 1.55; }
+.states-note, .block > .note { font-size: 0.9rem; max-width: 34rem; line-height: 1.55; }
 .card p:not(.role):not(.state):not(.more) { max-width: 38ch; }
 .button { transition: filter 0.15s, transform 0.15s; }
 .button:active { transform: translateY(1px); }
@@ -294,3 +295,15 @@ h1 { hyphens: auto; overflow-wrap: break-word; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: clamp(1.75rem, 8vw, 2.1rem); }
 }
+
+/* Kontrast: Akzent auf dem grauen Balkengrund unter 4,5:1 */
+@media (prefers-color-scheme: light) { a.button.secondary { color: #0a62bb; } }
+.note { max-width: 34rem; }
+#international > p { max-width: 42rem; }
+.prose h3 { margin: 1.75rem 0 0.4rem; }
+@media (prefers-color-scheme: light) { .prose a { color: #0a62bb; } }
+/* Tastenziele mindestens 24 px hoch (WCAG 2.5.8), auf dem Handy mehr */
+header.site .lang { display: inline-flex; align-items: center; min-height: 2rem; }
+header.site .gh { padding: 0.3rem; margin: -0.3rem; }
+.pdfs a { display: inline-block; padding: 0.3rem 0; }
+@media (max-width: 40rem) { .pdfs a { padding: 0.55rem 0; } header.site .lang { min-height: 2.75rem; } }

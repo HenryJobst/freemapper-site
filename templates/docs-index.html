@@ -13,7 +13,7 @@
       {%- set url = get_url(path="@/aenderungen/" ~ repo ~ ".md", lang=lang) %}{% set count = 0 %}
     {%- endif %}
     <article class="card">
-      <h3><a href="{{ url }}">{{ repo }}</a></h3>
+      <h2><a href="{{ url }}">{{ repo }}</a></h2>
       {%- if count > 0 %}<p class="state">{{ count }} {{ trans(key="manual_chapter_count", lang=lang) }}</p>{% endif %}
     </article>
     {%- endfor %}
