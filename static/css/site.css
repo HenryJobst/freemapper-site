@@ -172,7 +172,9 @@ footer.site a { color: var(--muted); }
 /* Program pages */
 .program { padding-top: 3rem; padding-bottom: 3.5rem; }
 .program-head { max-width: 46rem; margin-bottom: 2rem; }
-.kicker { color: var(--accent); font-weight: 600; margin: 0 0 0.25rem; }
+.program-head h1 { margin-bottom: 0.4rem; }
+.program-head .role { color: var(--accent); font-weight: 600; font-size: 1.2rem; margin: 0 0 1rem; }
+.program-head .lead { max-width: 42rem; }
 .program-head .links { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; margin-top: 1.5rem; }
 .prose { max-width: 46rem; }
 .prose h2 { margin-top: 2.5rem; }
