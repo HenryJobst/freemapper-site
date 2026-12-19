@@ -15,6 +15,10 @@ INTL_ROW = re.compile(
     r'^\| <a href="(?P<dir>[^/"]+)/preview\.webp">.*?</a><br>(?P<links>.*?) \| (?P<kind>[^|]+?) \| '
     r'\[(?P<title>[^\]]+)\]\([^)]*\): (?P<desc>.*?) \| (?P<objects>\d+) \| (?P<candidates>\d+) \| (?P<symbols>\d+) \|$'
 )
+MTBO_ROW = re.compile(
+    r'^\| <a href="(?P<dir>[^/"]+)/preview\.webp">.*?</a><br>(?P<links>.*?) \| [^|]+? \| '
+    r'\[(?P<title>[^\]]+)\]\([^)]*\): (?P<desc>.*?) \| *(?P<objects>\d+) \| *(?P<candidates>\d+) \| *(?P<symbols>\d+) \|$'
+)
 LINK = re.compile(r'<a href="[^/"]+/(?P<file>[^"]+\.pdf)">(?P<label>[^<]+)</a>')
 
 
@@ -23,6 +27,9 @@ def tables(readme: Path) -> list[list[dict]]:
     found: list[list[dict]] = []
     current: list[dict] | None = None
     for line in readme.read_text(encoding="utf-8").splitlines():
+        if line.startswith("| Vorschau | Kartenart") or line.startswith("| Preview | Map kind"):
+            current = None  # the MTBO table is read by mtbo()
+            continue
         if line.startswith("| Vorschau") or line.startswith("| Preview"):
             current = []
             found.append(current)
@@ -42,6 +49,30 @@ def tables(readme: Path) -> list[list[dict]]:
                 }
             )
     return [t for t in found if t]
+
+
+def mtbo(readme: Path) -> list[dict]:
+    """The rows of the MTBO table that have a preview image; a row without one (the synthetic preview) is left out."""
+    rows: list[dict] = []
+    in_table = False
+    for line in readme.read_text(encoding="utf-8").splitlines():
+        if line.startswith(("| Vorschau | Kartenart", "| Preview | Map kind")):
+            in_table = True
+            continue
+        m = MTBO_ROW.match(line) if in_table else None
+        if m:
+            rows.append(
+                {
+                    "dir": m["dir"],
+                    "title": m["title"].strip(),
+                    "desc": m["desc"].strip()[:1].upper() + m["desc"].strip()[1:],
+                    "objects": int(m["objects"]),
+                    "candidates": int(m["candidates"]),
+                    "symbols": int(m["symbols"]),
+                    "pdfs": [{"file": l["file"]} for l in LINK.finditer(m["links"])],
+                }
+            )
+    return rows
 
 
 def international(readme: Path) -> list[dict]:
@@ -125,6 +156,28 @@ def main() -> None:
         for name in ("preview.webp", "preview-thumb.webp"):
             shutil.copyfile(examples / a["dir"] / name, target / name)
     data["international"] = intl
+    data["mtbo"] = []
+    for a, b in zip(mtbo(examples / "README.md"), mtbo(examples / "README.en.md")):
+        if a["dir"] != b["dir"]:
+            sys.exit(f"MTBO tables differ: {a['dir']} and {b['dir']}")
+        data["mtbo"].append(
+            {
+                "dir": a["dir"],
+                "objects": a["objects"],
+                "candidates": a["candidates"],
+                "symbols": a["symbols"],
+                "pdfs": [
+                    {"file": p["file"], "kind": "training" if p["file"].endswith("-training.pdf") else "check"}
+                    for p in a["pdfs"]
+                ],
+                "de": {"state": "MTBO", "title": a["title"], "desc": a["desc"]},
+                "en": {"state": "MTBO", "title": b["title"], "desc": b["desc"]},
+            }
+        )
+        target = out_images / a["dir"]
+        target.mkdir(parents=True, exist_ok=True)
+        for name in ("preview.webp", "preview-thumb.webp"):
+            shutil.copyfile(examples / a["dir"] / name, target / name)
     layers = examples / "berlin-viktoriapark" / "layers"
     if layers.is_dir():
         target = out_images / "berlin-viktoriapark" / "layers"
