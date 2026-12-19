@@ -24,6 +24,7 @@
   --line: #c8c8cc;
   --bar: #ececef;
   --accent: #0b6bcb;
+  --accent-text: #0a62bb; /* Akzent als Text auf Grau: mindestens 4,5:1 */
   --on-accent: #ffffff;
   --sel: #0b6bcb;
   --map-bg: #ffffff;
@@ -36,6 +37,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --accent-text: var(--accent);
     --bg: #1c1c1e;
     --fg: #f2f2f7;
     --line: #48484a;
@@ -124,11 +126,14 @@ header.site .button { padding: 0.4rem 0.9rem; }
 
 .steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 2rem;
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-.steps li { counter-increment: step; padding-top: 0.25rem; color: var(--muted); }
+.steps li { counter-increment: step; position: relative; padding-top: 0.25rem; color: var(--muted); }
 .steps a { font-weight: 600; }
 .steps li::before {
-  content: counter(step); display: block; width: 2rem; height: 2rem; line-height: 2rem; text-align: center;
-  border-radius: 50%; background: var(--flag); color: #fff; font-weight: 700; margin-bottom: 0.5rem;
+  content: counter(step); display: block; position: relative; z-index: 1; width: 1.75rem; height: 1.75rem; line-height: 1.75rem;
+  text-align: center; font-size: 0.9rem; border-radius: 50%; background: var(--flag); color: #fff; font-weight: 700; margin-bottom: 0.5rem;
+}
+@media (min-width: 52rem) {
+  .steps li:not(:last-child)::after { content: ""; position: absolute; top: 1.125rem; left: 2.25rem; right: 0.25rem; height: 1px; background: var(--line); }
 }
 
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
@@ -147,8 +152,8 @@ header.site .button { padding: 0.4rem 0.9rem; }
 .card.linked:hover .more a { text-decoration: underline; }
 
 .states { list-style: none; padding: 0; margin: 1.25rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.states li { border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.8rem; background: var(--card); font-size: 0.95rem; }
-.note { color: var(--muted); }
+.states li { border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.8rem; font-size: 0.9rem; }
+.note { color: var(--muted); max-width: 34rem; }
 
 /* Text pages */
 article.prose { max-width: 42rem; padding-top: 3rem; padding-bottom: 3.5rem; }
@@ -262,7 +267,7 @@ p, li { text-wrap: pretty; }
 .block { padding-top: 4rem; }
 .block h2 { margin-bottom: 0.75rem; }
 .states li { white-space: nowrap; }
-.states-note, .block > .note { font-size: 0.9rem; max-width: 34rem; line-height: 1.55; }
+.block > .note { font-size: 0.9rem; max-width: 34rem; line-height: 1.55; }
 .card p:not(.role):not(.state):not(.more) { max-width: 38ch; }
 .button { transition: filter 0.15s, transform 0.15s; }
 .button:active { transform: translateY(1px); }
@@ -297,11 +302,11 @@ h1 { hyphens: auto; overflow-wrap: break-word; }
 }
 
 /* Kontrast: Akzent auf dem grauen Balkengrund unter 4,5:1 */
-@media (prefers-color-scheme: light) { a.button.secondary { color: #0a62bb; } }
-.note { max-width: 34rem; }
+a.button.secondary { color: var(--accent-text); }
 #international > p { max-width: 42rem; }
 .prose h3 { margin: 1.75rem 0 0.4rem; }
-@media (prefers-color-scheme: light) { .prose a { color: #0a62bb; } }
+.prose a { color: var(--accent-text); }
+
 /* Tastenziele mindestens 24 px hoch (WCAG 2.5.8), auf dem Handy mehr */
 header.site .lang { display: inline-flex; align-items: center; min-height: 2rem; }
 header.site .gh { padding: 0.3rem; margin: -0.3rem; }
@@ -339,14 +344,6 @@ main { min-height: 60vh; }
   .gallery > .program-head p:nth-of-type(2) { grid-column: 2; grid-row: 2; margin-top: 0; font-size: 0.95rem; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; }
   .gallery > .program-head p:nth-of-type(1) { grid-column: 1; grid-row: 2; margin-top: 0; }
 }
-/* Schrittfolge: kleinere Ziffern, Verbindungslinie */
-.steps li { position: relative; }
-.steps li::before { width: 1.75rem; height: 1.75rem; line-height: 1.75rem; font-size: 0.9rem; position: relative; z-index: 1; }
-@media (min-width: 52rem) {
-  .steps li:not(:last-child)::after { content: ""; position: absolute; top: 1.125rem; left: 2.25rem; right: 0.25rem; height: 1px; background: var(--line); }
-}
-/* Chips flacher als die Karten */
-.states li { background: transparent; font-size: 0.9rem; }
 /* Handbuch-Karten als anklickbare Karten */
 .card.linked h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
 .card.linked:hover h2 a { color: var(--accent); }
