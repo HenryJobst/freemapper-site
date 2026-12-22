@@ -1,0 +1,16 @@
++++
+title = "Support freemapper"
+slug = "support"
+description = "freemapper is free and stays free. If you use the project and want to share the cost of developing it, you can do so through GitHub Sponsors."
++++
+
+freemapper is free software under the AGPL-3.0-or-later and stays that way. The maps, the programs and the source code
+cost nothing, and no feature depends on a payment.
+
+It is developed with AI models, which cost money to run. The amount is shown as the "AI effort" badge in the
+[README on GitHub](https://github.com/HenryJobst/freemapper#readme). If you use freemapper and want to contribute, you
+can do so through [GitHub Sponsors](https://github.com/sponsors/HenryJobst), once or monthly. The money covers those
+costs.
+
+You can also help without money: build a map and report what is wrong in the
+[issue tracker](https://github.com/HenryJobst/freemapper/issues).
