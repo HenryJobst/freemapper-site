@@ -7,7 +7,7 @@ description = "freemapper is free and stays free. If you use the project and wan
 freemapper is free software under the AGPL-3.0-or-later and stays that way. The maps, the programs and the source code
 cost nothing, and no feature depends on a payment.
 
-It is developed with AI models. I pay for subscriptions at Anthropic and ChatGPT for that, currently about €150 a month. The "AI effort" badge in the
+It is developed with AI models. I pay for ongoing subscriptions at Anthropic and ChatGPT for that. The "AI effort" badge in the
 [README on GitHub](https://github.com/HenryJobst/freemapper#readme) does not show those costs; it shows what the same
 usage would cost if billed per token. If you use freemapper and want to contribute, you can do so through
 [GitHub Sponsors](https://github.com/sponsors/HenryJobst), once or monthly. The money helps pay for the subscriptions.
