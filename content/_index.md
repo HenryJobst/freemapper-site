@@ -23,7 +23,7 @@ states_missing = "* Einschränkungen. Deutschland: Thüringen ohne Geländemodel
 ai_title = "Mit einem KI-Assistenten"
 ai_text = "freemapper lässt sich auch von einem KI-Assistenten wie Claude oder Codex installieren und bedienen, über die Kommandozeile oder als MCP-Server. Man sagt, welche Karte man braucht und für welchen Ort; der Assistent legt das Projekt an und erzeugt die Karte. Die Anleitung für den Assistenten steht in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md)."
 free_title = "Freie Software"
-free_text = "Alle Programme sind freie Software unter der AGPL-3.0-or-later, der Quelltext liegt auf [GitHub](https://github.com/HenryJobst). Die Karten tragen die Quellenangaben, die die Lizenzen der Daten verlangen. Behalten Sie sie bei, wenn Sie eine Karte weitergeben."
+free_text = "Alle Programme sind freie Software unter der AGPL-3.0-or-later, der Quelltext liegt auf [GitHub](https://github.com/HenryJobst). Die Karten tragen die Quellenangaben, die die Lizenzen der Daten verlangen. Behalten Sie sie bei, wenn Sie eine Karte weitergeben. Wenn freemapper Ihnen nützt, können Sie die Entwicklung [unterstützen](/unterstuetzen/)."
 
 [[extra.programs]]
 repo = "freemapper"

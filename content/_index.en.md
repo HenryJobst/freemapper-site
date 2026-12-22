@@ -23,7 +23,7 @@ states_missing = "* Limitations. Austria: monuments only as a general hint, with
 ai_title = "With an AI assistant"
 ai_text = "An AI assistant such as Claude or Codex can install and run freemapper, from the command line or as an MCP server. You say which map you need and for which place; the assistant sets up the project and makes the map. Its instructions are in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md)."
 free_title = "Free software"
-free_text = "All programs are free software under the AGPL-3.0-or-later; the source is on [GitHub](https://github.com/HenryJobst). The maps carry the credit lines the data licences require. Keep them when you pass a map on."
+free_text = "All programs are free software under the AGPL-3.0-or-later; the source is on [GitHub](https://github.com/HenryJobst). The maps carry the credit lines the data licences require. Keep them when you pass a map on. If freemapper is useful to you, you can [support its development](/en/support/)."
 
 [[extra.programs]]
 repo = "freemapper"
