@@ -2,7 +2,7 @@
 title = "Examples"
 slug = "examples"
 template = "gallery.html"
-description = "Example maps by freemapper: a sprint and a forest map for each German state and for Poland, Czechia, Sweden, Denmark, Finland, Austria, Switzerland, England, Wales and Scotland."
+description = "Example maps by freemapper: a sprint and a forest map for each German state and for Poland, Czechia, Sweden, Denmark, Finland, Austria, Switzerland, the Netherlands, Belgium, Norway, France, Spain, Portugal, England, Wales, Scotland and Northern Ireland."
 +++
 
 For each German state there is a sprint map and a forest map, each of an area from which freemapper can derive a lot.
