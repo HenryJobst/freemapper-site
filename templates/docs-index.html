@@ -4,7 +4,7 @@
   <h1>{{ section.title }}</h1>
   <div class="prose">{{ section.content | safe }}</div>
   <div class="cards">
-    {%- for repo in ["freemapper", "freemapper-courseplan", "freemapper-print"] %}
+    {%- for repo in ["freemapper", "freemapper-transfer", "freemapper-courseplan", "freemapper-print"] %}
     {%- if section.extra.kind == "manual" %}
       {%- if lang == "en" %}{% set suffix = ".en" %}{% else %}{% set suffix = "" %}{% endif %}
       {%- set target = get_section(path="handbuch/" ~ repo ~ "/_index" ~ suffix ~ ".md") %}

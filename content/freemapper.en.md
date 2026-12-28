@@ -65,3 +65,8 @@ To draw the area on a map instead, `freemapper select schoolyard` opens the area
 app, without a browser. An AI
 assistant such as Claude or Codex can install and run freemapper itself; its instructions are in
 [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md).
+
+## To the tablet and back
+
+`freemapper share` and the app [freemapper-transfer](@/freemapper-transfer.md) take the project to an Android tablet and bring the changes made in
+the terrain back.

@@ -12,7 +12,7 @@ image_caption = "Training map of Viktoriapark, Berlin-Kreuzberg, sprint 1:4000. 
 programs_title = "How the programs work together"
 steps = [
   { repo = "freemapper", text = "makes the starting point of the map from the official data of the country." },
-  { text = "Mapping goes on in OpenOrienteering Mapper or OCAD and in the terrain." },
+  { repo = "freemapper-transfer", text = "takes it to the tablet for mapping and brings the changes back. You draw in OpenOrienteering Mapper, or on the computer also in OCAD." },
   { repo = "freemapper-courseplan", text = "sets the courses on the finished map." },
   { repo = "freemapper-print", text = "prints one map sheet per course." },
 ]
@@ -29,6 +29,11 @@ free_text = "All programs are free software under the AGPL-3.0-or-later; the sou
 repo = "freemapper"
 role = "The starting point of the map"
 text = "Draws buildings, paths, paved areas and everything else the data show reliably, and adds aerial photo, hillshade, slope and vegetation height as templates. What is uncertain comes as a candidate to check. Schoolyard, sprint and forest maps for OpenOrienteering Mapper and OCAD, on request with a training map to print and permit notes."
+
+[[extra.programs]]
+repo = "freemapper-transfer"
+role = "To the tablet and back"
+text = "An Android app for mapping in the terrain: it fetches the project from the computer, you draw in OpenOrienteering Mapper, and the changes come back over the same Wi-Fi. No account and no cloud."
 
 [[extra.programs]]
 repo = "freemapper-courseplan"

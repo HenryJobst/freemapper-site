@@ -65,3 +65,8 @@ Wer das Gebiet lieber auf einer Karte zeichnet, öffnet mit `freemapper select s
 Desktop-Anwendung, ohne Browser.
 Ein KI-Assistent wie Claude oder Codex kann freemapper auch selbst installieren und bedienen; die Anleitung für ihn
 steht in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md).
+
+## Aufs Tablet und zurück
+
+Mit `freemapper share` und der App [freemapper-transfer](@/freemapper-transfer.md) kommt das Projekt auf ein Android-Tablet, und die
+Änderungen aus dem Gelände kommen zurück.
