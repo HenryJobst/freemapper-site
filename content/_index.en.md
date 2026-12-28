@@ -12,7 +12,7 @@ image_caption = "Training map of Viktoriapark, Berlin-Kreuzberg, sprint 1:4000. 
 programs_title = "How the programs work together"
 steps = [
   { repo = "freemapper", text = "makes the starting point of the map from the official data of the country." },
-  { repo = "freemapper-transfer", text = "takes it to the tablet for mapping and brings the changes back. You draw in OpenOrienteering Mapper, or on the computer also in OCAD." },
+  { repo = "freemapper-transfer", text = "takes it to the tablet for mapping and brings the changes back. This is for going on in OpenOrienteering Mapper; the generated OCAD file is edited on mobile devices with the OCAD App instead." },
   { repo = "freemapper-courseplan", text = "sets the courses on the finished map." },
   { repo = "freemapper-print", text = "prints one map sheet per course." },
 ]

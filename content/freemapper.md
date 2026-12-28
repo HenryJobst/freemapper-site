@@ -69,4 +69,5 @@ steht in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.m
 ## Aufs Tablet und zurück
 
 Mit `freemapper share` und der App [freemapper-transfer](@/freemapper-transfer.md) kommt das Projekt auf ein Android-Tablet, und die
-Änderungen aus dem Gelände kommen zurück.
+Änderungen aus dem Gelände kommen zurück. Das gilt nur für die Weiterbearbeitung mit OpenOrienteering Mapper; die OCAD-Datei bearbeitet man
+mobil stattdessen mit der OCAD App weiter.
