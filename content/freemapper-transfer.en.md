@@ -21,6 +21,9 @@ download_note = "The app runs on Android 8 and newer. The checksum shows that th
 
 It needs neither an account nor a cloud: the computer and the tablet only have to be in the same network.
 
+The app is only for going on in OpenOrienteering Mapper. The generated OCAD file
+is edited on mobile devices with the OCAD App instead.
+
 ## Installing
 
 1. If it is not there yet, install [OpenOrienteering Mapper](https://github.com/OpenOrienteering/mapper/releases/latest) on the tablet. The

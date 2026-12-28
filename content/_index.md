@@ -12,7 +12,7 @@ image_caption = "Trainingskarte Viktoriapark, Berlin-Kreuzberg, Sprint 1:4000. f
 programs_title = "So arbeiten die Programme zusammen"
 steps = [
   { repo = "freemapper", text = "erzeugt aus den amtlichen Daten des Landes den Ausgangsstand der Karte." },
-  { repo = "freemapper-transfer", text = "bringt sie zum Kartieren aufs Tablet und die Änderungen zurück. Gezeichnet wird in OpenOrienteering Mapper oder am Rechner auch in OCAD." },
+  { repo = "freemapper-transfer", text = "bringt sie zum Kartieren aufs Tablet und die Änderungen zurück. Das gilt für die Weiterbearbeitung mit OpenOrienteering Mapper; die erzeugte OCAD-Datei bearbeitet man mobil stattdessen mit der OCAD App weiter." },
   { repo = "freemapper-courseplan", text = "legt die Bahnen auf der fertigen Karte." },
   { repo = "freemapper-print", text = "druckt ein Kartenblatt je Bahn." },
 ]
