@@ -7,7 +7,7 @@ aliases = ["app"]
 [extra]
 repo = "freemapper-transfer"
 role = "Aufs Tablet und zurück"
-lead = "Die Android-App freemapper-transfer holt ein Projekt von freemapper auf das Tablet und bringt die Änderungen aus dem Gelände wieder auf den Rechner. Sie ist noch experimentell."
+lead = "Die Android-App freemapper-transfer holt ein Projekt von freemapper auf das Tablet und bringt die Änderungen aus dem Gelände wieder auf den Rechner."
 download_note = "Die App läuft ab Android 8. Die Prüfsumme zeigt, dass die Datei unverändert angekommen ist."
 +++
 

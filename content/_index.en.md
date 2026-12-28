@@ -34,7 +34,6 @@ text = "Draws buildings, paths, paved areas and everything else the data show re
 repo = "freemapper-transfer"
 role = "To the tablet and back"
 text = "An Android app for mapping in the terrain: it fetches the project from the computer, you draw in OpenOrienteering Mapper, and the changes come back over the same Wi-Fi. No account and no cloud."
-state = "Experimental"
 
 [[extra.programs]]
 repo = "freemapper-courseplan"

@@ -34,7 +34,6 @@ text = "Zeichnet Gebäude, Wege, befestigte Flächen und alles andere, was die D
 repo = "freemapper-transfer"
 role = "Aufs Tablet und zurück"
 text = "Eine Android-App für das Kartieren im Gelände: Sie holt das Projekt vom Rechner, gezeichnet wird in OpenOrienteering Mapper, und die Änderungen kommen über dasselbe WLAN zurück. Ohne Konto und ohne Cloud."
-state = "Experimentell"
 
 [[extra.programs]]
 repo = "freemapper-courseplan"
