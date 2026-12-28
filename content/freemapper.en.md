@@ -68,5 +68,5 @@ assistant such as Claude or Codex can install and run freemapper itself; its ins
 
 ## To the tablet and back
 
-`freemapper share` and the app [freemapper-transfer](@/app.md) take the project to an Android tablet and bring the changes made in
+`freemapper share` and the app [freemapper-transfer](@/freemapper-transfer.md) take the project to an Android tablet and bring the changes made in
 the terrain back.

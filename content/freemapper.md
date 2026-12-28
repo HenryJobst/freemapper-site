@@ -68,5 +68,5 @@ steht in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.m
 
 ## Aufs Tablet und zurück
 
-Mit `freemapper share` und der App [freemapper-transfer](@/app.md) kommt das Projekt auf ein Android-Tablet, und die
+Mit `freemapper share` und der App [freemapper-transfer](@/freemapper-transfer.md) kommt das Projekt auf ein Android-Tablet, und die
 Änderungen aus dem Gelände kommen zurück.

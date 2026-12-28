@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Fetches the manuals and changelogs of the three programs at their newest release tags (data/releases, written by
+# Fetches the manuals and changelogs of the programs at their newest release tags (data/releases, written by
 # fetch-releases.sh) and turns them into content/handbuch/<repo>/, content/aenderungen/<repo>.md and
 # static/handbuch-bilder/<repo>/.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-for repo in freemapper freemapper-print freemapper-courseplan; do
+for repo in freemapper freemapper-transfer freemapper-print freemapper-courseplan; do
   tag=$(jq -r .tag "data/releases/${repo}.json")
   date=$(jq -r .date "data/releases/${repo}.json")
   src="vendor/docs/${repo}"

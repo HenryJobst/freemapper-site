@@ -12,7 +12,7 @@ image_caption = "Trainingskarte Viktoriapark, Berlin-Kreuzberg, Sprint 1:4000. f
 programs_title = "So arbeiten die Programme zusammen"
 steps = [
   { repo = "freemapper", text = "erzeugt aus den amtlichen Daten des Landes den Ausgangsstand der Karte." },
-  { text = "Kartiert wird weiter in OpenOrienteering Mapper oder OCAD und im Gelände." },
+  { repo = "freemapper-transfer", text = "bringt sie zum Kartieren aufs Tablet und die Änderungen zurück. Gezeichnet wird in OpenOrienteering Mapper oder am Rechner auch in OCAD." },
   { repo = "freemapper-courseplan", text = "legt die Bahnen auf der fertigen Karte." },
   { repo = "freemapper-print", text = "druckt ein Kartenblatt je Bahn." },
 ]
@@ -29,6 +29,12 @@ free_text = "Alle Programme sind freie Software unter der AGPL-3.0-or-later, der
 repo = "freemapper"
 role = "Der Ausgangsstand der Karte"
 text = "Zeichnet Gebäude, Wege, befestigte Flächen und alles andere, was die Daten sicher zeigen, und legt Luftbild, Schummerung, Hangneigung und Vegetationshöhen als Vorlagen dazu. Was unsicher ist, kommt als Kandidat zum Prüfen. Schulhof-, Sprint- und Waldkarten für OpenOrienteering Mapper und OCAD, auf Wunsch mit einer Trainingskarte zum Drucken und Hinweisen zu Genehmigungen."
+
+[[extra.programs]]
+repo = "freemapper-transfer"
+role = "Aufs Tablet und zurück"
+text = "Eine Android-App für das Kartieren im Gelände: Sie holt das Projekt vom Rechner, gezeichnet wird in OpenOrienteering Mapper, und die Änderungen kommen über dasselbe WLAN zurück. Ohne Konto und ohne Cloud."
+state = "Experimentell"
 
 [[extra.programs]]
 repo = "freemapper-courseplan"
