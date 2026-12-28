@@ -23,9 +23,14 @@ Sie braucht weder Konto noch Cloud: Rechner und Tablet müssen nur im selben Net
 
 ## Installieren
 
-1. `freemapper.de/app` auf dem Tablet öffnen und unten die APK-Datei herunterladen.
-2. Die Datei antippen und dem Browser beim ersten Mal erlauben, Apps zu installieren.
-3. Auf „Installieren“ tippen.
+1. Falls noch nicht geschehen, [OpenOrienteering Mapper](https://github.com/OpenOrienteering/mapper/releases/latest) auf dem Tablet
+   installieren. Auf fast alle Tablets passt die Datei mit `Android-arm64-v8a.apk` am Ende.
+2. `freemapper.de/app` auf dem Tablet öffnen und unten die APK-Datei herunterladen.
+3. Die Datei antippen und dem Browser beim ersten Mal erlauben, Apps zu installieren.
+4. Auf „Installieren“ tippen, die App öffnen und den Ordner `OOMapper` wählen.
+
+Das [Handbuch](@/handbuch/freemapper-transfer/_index.md) zeigt jeden Schritt mit Bildern und hilft, wenn die Installation
+nicht klappt.
 
 ## Die erste Übertragung
 
@@ -35,4 +40,4 @@ Am Rechner gibt freemapper ab Version 0.40.0 das Projekt frei:
 freemapper share mein-schulhof
 ```
 
-In der App auf „Code scannen“ tippen, die Kamera auf den Code am Rechner richten und das Projekt holen.
+In der App auf „Code scannen“ tippen, die Kamera auf den Code am Rechner richten und das Projekt holen. Der Code steht im Browser und im Terminal.
