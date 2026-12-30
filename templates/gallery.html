@@ -7,51 +7,51 @@
     <h1>{{ page.title }}</h1>
     {{ page.content | safe }}
   </header>
-  <nav class="toc" aria-label="{{ trans(key='examples_toc', lang=lang) }}">
+  {#- One section per country, in the alphabetical order of the page language (data/examples.json, scripts/examples.py).
+      Germany shows one sprint and one forest map and links to the page with the examples of all states (states.html).
+      The ids of the former layout stay valid: #sprint and #forest are the German maps shown here, #mtbo the note with the link to the MTBO maps,
+      #international the list of countries. -#}
+  <nav class="toc" id="international" aria-label="{{ trans(key='examples_toc', lang=lang) }}">
     <ul>
-      {%- for kind in ["sprint", "forest", "international"] %}
-      <li><a href="#{{ kind }}">{{ trans(key="examples_" ~ kind, lang=lang) }}</a> <span>{{ data[kind] | length }}</span></li>
+      {%- for cid in data.order[lang] %}
+      {%- set c = data.countries[cid] %}
+      <li><a href="#{{ cid }}">{{ c[lang] }}</a> <span>{{ c.sprint | length + c.forest | length + (1 if cid == "germany" else 0) }}</span></li>
       {%- endfor %}
-      <li><a href="#mtbo">{{ trans(key="examples_mtbo", lang=lang) }}</a> <span>{{ data.mtbo | length + 1 }}</span></li>
     </ul>
   </nav>
-  {%- for kind in ["sprint", "forest", "international"] %}
-  <section id="{{ kind }}">
-    <h2>{{ trans(key="examples_" ~ kind, lang=lang) }}</h2>
-    {%- if kind == "international" %}<p>{{ trans(key="examples_international_text", lang=lang) }}</p>{% endif %}
-    <div class="examples">
-      {%- for e in data[kind] %}
-      {%- set t = e[lang] %}
-      {% include "example-card.html" %}
-      {%- endfor %}
-    </div>
+  {%- for cid in data.order[lang] %}
+  {%- set c = data.countries[cid] %}
+  <section id="{{ cid }}">
+    <h2>{{ c[lang] }}</h2>
+    {%- if c.sprint | length > 0 %}
+    <section id="{{ 'sprint' if cid == 'germany' else cid ~ '-sprint' }}">
+      <h3>{{ trans(key="examples_sprint", lang=lang) }}</h3>
+      <div class="examples">
+        {%- for e in c.sprint %}
+        {%- if cid != "germany" or loop.first %}
+        {%- set t = e[lang] %}
+        {% include "example-card.html" %}
+        {%- endif %}
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endif %}
+    <section id="{{ 'forest' if cid == 'germany' else cid ~ '-forest' }}">
+      <h3>{{ trans(key="examples_forest", lang=lang) }}</h3>
+      <div class="examples">
+        {%- for e in c.forest %}
+        {%- if cid != "germany" or loop.first %}
+        {%- set t = e[lang] %}
+        {% include "example-card.html" %}
+        {%- endif %}
+        {%- endfor %}
+      </div>
+    </section>
+    {%- if cid == "germany" %}
+    <p id="mtbo" class="states-link"><a class="button" href="{{ get_url(path='@/beispiele-bundeslaender.md', lang=lang) }}">{{ trans(key="examples_states_link", lang=lang) }}</a> <span>{{ c.sprint | length + c.forest | length + 1 }}</span></p>
+    <p>{{ trans(key="examples_mtbo_link", lang=lang) }}</p>
+    {%- endif %}
   </section>
   {%- endfor %}
-  {%- set mtbo = src ~ "mtbo-preview/" %}
-  <section id="mtbo">
-    <h2>{{ trans(key="examples_mtbo", lang=lang) }}</h2>
-    <p>{{ trans(key="examples_mtbo_text", lang=lang) }}</p>
-    <div class="examples">
-      {%- for e in data.mtbo %}
-      {% include "example-card.html" %}
-      {%- endfor %}
-      <article class="example">
-        <a class="thumb" href="{{ get_url(path='images/mtbo-preview.webp') }}">
-          <img src="{{ get_url(path='images/mtbo-preview-thumb.webp') }}" alt="{{ trans(key='examples_alt', lang=lang) }} {{ trans(key='examples_mtbo_title', lang=lang) }}" loading="lazy" width="480" height="576">
-        </a>
-        <div class="example-text">
-          <p class="state">{{ trans(key="examples_mtbo_state", lang=lang) }}</p>
-          <h3>{{ trans(key="examples_mtbo_title", lang=lang) }}</h3>
-          <p>{{ trans(key="examples_mtbo_desc", lang=lang) }}</p>
-          <p class="counts">106 {{ trans(key="examples_objects", lang=lang) }} · 76 {{ trans(key="examples_candidates", lang=lang) }} · 31 {{ trans(key="examples_symbols", lang=lang) }}</p>
-          <p class="pdfs">
-            <a href="{{ mtbo }}mtbo-preview-training.pdf">{{ trans(key="examples_pdf_training", lang=lang) }}</a>
-            <a href="{{ mtbo }}mtbo-preview-candidates.pdf">{{ trans(key="examples_pdf_check", lang=lang) }}</a>
-            <a href="{{ mtbo }}">{{ trans(key="examples_project", lang=lang) }}</a>
-          </p>
-        </div>
-      </article>
-    </div>
-  </section>
 </article>
 {% endblock content %}
