@@ -23,30 +23,23 @@
   {%- set c = data.countries[cid] %}
   <section id="{{ cid }}">
     <h2>{{ c[lang] }}</h2>
-    {%- if c.sprint | length > 0 %}
-    <section id="{{ 'sprint' if cid == 'germany' else cid ~ '-sprint' }}">
-      <h3>{{ trans(key="examples_sprint", lang=lang) }}</h3>
-      <div class="examples">
-        {%- for e in c.sprint %}
-        {%- if cid != "germany" or loop.first %}
-        {%- set t = e[lang] %}
-        {% include "example-card.html" %}
-        {%- endif %}
-        {%- endfor %}
-      </div>
-    </section>
-    {%- endif %}
-    <section id="{{ 'forest' if cid == 'germany' else cid ~ '-forest' }}">
-      <h3>{{ trans(key="examples_forest", lang=lang) }}</h3>
-      <div class="examples">
-        {%- for e in c.forest %}
-        {%- if cid != "germany" or loop.first %}
-        {%- set t = e[lang] %}
-        {% include "example-card.html" %}
-        {%- endif %}
-        {%- endfor %}
-      </div>
-    </section>
+    {#- Sprint and forest maps of a country stand in one grid, sprint first; the card names the kind. The ids of the former
+        sub-sections stay as empty anchors. -#}
+    <span id="{{ 'sprint' if cid == 'germany' else cid ~ '-sprint' }}"></span><span id="{{ 'forest' if cid == 'germany' else cid ~ '-forest' }}"></span>
+    <div class="examples">
+      {%- for e in c.sprint %}
+      {%- if cid != "germany" or loop.first %}
+      {%- set t = e[lang] %}
+      {% include "example-card.html" %}
+      {%- endif %}
+      {%- endfor %}
+      {%- for e in c.forest %}
+      {%- if cid != "germany" or loop.first %}
+      {%- set t = e[lang] %}
+      {% include "example-card.html" %}
+      {%- endif %}
+      {%- endfor %}
+    </div>
     {%- if cid == "germany" %}
     <p id="mtbo" class="states-link"><a class="button" href="{{ get_url(path='@/beispiele-bundeslaender.md', lang=lang) }}">{{ trans(key="examples_states_link", lang=lang) }}</a> <span>{{ c.sprint | length + c.forest | length + 1 }}</span></p>
     <p>{{ trans(key="examples_mtbo_link", lang=lang) }}</p>

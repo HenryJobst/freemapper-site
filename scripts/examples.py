@@ -75,13 +75,28 @@ def by_country(data: dict) -> dict:
 
     for kind in ("sprint", "forest"):
         for e in data[kind]:
+            e["kind"] = kind
             slot(GERMANY)[kind].append(e)
     for e in data["mtbo"]:
+        e["kind"] = "forest"
         slot(GERMANY)["forest"].append(e)
     for e in data["international"]:
         slot(country_of(e["dir"], e["de"]["state"], e["en"]["state"]))[e["kind"]].append(e)
     order = {lang: sorted(countries, key=lambda c: sort_key(countries[c][lang])) for lang in ("de", "en")}
-    return {"countries": countries, "order": order}
+    return {"countries": countries, "order": order, "states": german_states(countries["germany"])}
+
+
+def german_states(germany: dict) -> dict:
+    """The German examples grouped by state: `groups` by id (the plain ASCII form of the German name) and the ids in the
+    alphabetical order of each language. Within a state the sprint maps come first."""
+    groups: dict[str, dict] = {}
+    for kind in ("sprint", "forest"):
+        for e in germany[kind]:
+            sid = sort_key(e["de"]["state"]).replace(" ", "-")
+            group = groups.setdefault(sid, {"de": e["de"]["state"], "en": e["en"]["state"], "entries": []})
+            group["entries"].append(e)
+    order = {lang: sorted(groups, key=lambda g: sort_key(groups[g][lang])) for lang in ("de", "en")}
+    return {"groups": groups, "order": order}
 
 
 def tables(readme: Path) -> list[list[dict]]:
