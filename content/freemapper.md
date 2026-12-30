@@ -71,3 +71,10 @@ steht in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.m
 Mit `freemapper share` und der App [freemapper-transfer](@/freemapper-transfer.md) kommt das Projekt auf ein Android-Tablet, und die
 Änderungen aus dem Gelände kommen zurück. Das gilt nur für die Weiterbearbeitung mit OpenOrienteering Mapper; die OCAD-Datei bearbeitet man
 mobil stattdessen mit der OCAD App weiter.
+
+## In Gratic weiterzeichnen
+
+Wer die Karte im Browser bearbeiten will, öffnet sie auf der Gebietsseite oder in der Desktop-Anwendung mit
+*In Gratic öffnen* im Karteneditor [Gratic](https://gratic.app). Dafür braucht man dort ein Konto. Gesendet wird erst
+nach *Accept* in Gratic, und nur die Grundkarte ohne Kandidaten und Vorlagen; was man in Gratic ändert, kommt nicht in
+den Projektordner zurück. Die Schritte stehen im [Handbuch](/handbuch/freemapper/14-spater-weiterarbeiten/#in-gratic-weiterzeichnen).
