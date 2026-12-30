@@ -71,3 +71,10 @@ assistant such as Claude or Codex can install and run freemapper itself; its ins
 `freemapper share` and the app [freemapper-transfer](@/freemapper-transfer.md) take the project to an Android tablet and bring the changes made in
 the terrain back. This is only for going on in OpenOrienteering Mapper; the OCAD file is edited on mobile
 devices with the OCAD App instead.
+
+## Going on in Gratic
+
+To edit the map in the browser, open it in the map editor [Gratic](https://gratic.app) with *Open in Gratic* on the area
+page or in the desktop app. You need an account there. Nothing is sent before *Accept* in Gratic, and only the base map
+goes, without candidates and templates; what you change in Gratic does not come back to the project folder. The
+[manual](/en/handbuch/freemapper/14-working-on-later/#going-on-in-gratic) has the steps.
