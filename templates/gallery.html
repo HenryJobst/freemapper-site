@@ -41,7 +41,7 @@
       {%- endfor %}
     </div>
     {%- if cid == "germany" %}
-    <p id="mtbo" class="states-link"><a class="button" href="{{ get_url(path='@/beispiele-bundeslaender.md', lang=lang) }}">{{ trans(key="examples_states_link", lang=lang) }}</a> <span>{{ c.sprint | length + c.forest | length + 1 }}</span></p>
+    <p id="mtbo" class="states-link"><a class="button" href="{{ get_url(path='@/beispiele-bundeslaender.md', lang=lang) }}">{{ trans(key="examples_states_link", lang=lang) }}</a> <span>{{ c.sprint | length + c.forest | length }}</span></p>
     <p>{{ trans(key="examples_mtbo_link", lang=lang) }}</p>
     {%- endif %}
   </section>
