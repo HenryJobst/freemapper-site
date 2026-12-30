@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+{% set data = load_data(path="data/examples.json") %}
+{% set src = config.extra.github ~ "/freemapper/blob/main/examples/" %}
+<article class="wrap gallery">
+  <header class="program-head">
+    <h1>{{ page.title }}</h1>
+    {{ page.content | safe }}
+  </header>
+  {%- set c = data.countries["germany"] %}
+  {%- set mtbo = src ~ "mtbo-preview/" %}
+  <p class="back"><a href="{{ get_url(path='@/beispiele.md', lang=lang) }}">← {{ trans(key="examples_states_back", lang=lang) }}</a></p>
+  <nav class="toc" aria-label="{{ trans(key='examples_toc', lang=lang) }}">
+    <ul>
+      <li><a href="#sprint">{{ trans(key="examples_sprint", lang=lang) }}</a> <span>{{ c.sprint | length }}</span></li>
+      <li><a href="#forest">{{ trans(key="examples_forest", lang=lang) }}</a> <span>{{ c.forest | length + 1 }}</span></li>
+    </ul>
+  </nav>
+  <section id="sprint">
+    <h2>{{ trans(key="examples_sprint", lang=lang) }}</h2>
+    <div class="examples">
+      {%- for e in c.sprint | sort(attribute=lang ~ ".state") %}
+      {%- set t = e[lang] %}
+      {% include "example-card.html" %}
+      {%- endfor %}
+    </div>
+  </section>
+  <section id="forest">
+    <h2>{{ trans(key="examples_forest", lang=lang) }}</h2>
+    <p id="mtbo">{{ trans(key="examples_mtbo_text", lang=lang) }}</p>
+    <div class="examples">
+      {%- for e in c.forest | sort(attribute=lang ~ ".state") %}
+      {%- set t = e[lang] %}
+      {% include "example-card.html" %}
+      {%- endfor %}
+          <article class="example">
+          <a class="thumb" href="{{ get_url(path='images/mtbo-preview.webp') }}">
+            <img src="{{ get_url(path='images/mtbo-preview-thumb.webp') }}" alt="{{ trans(key='examples_alt', lang=lang) }} {{ trans(key='examples_mtbo_title', lang=lang) }}" loading="lazy" width="480" height="576">
+          </a>
+          <div class="example-text">
+            <p class="state">{{ trans(key="examples_mtbo_state", lang=lang) }} <span class="sport">{{ trans(key="examples_sport_mtbo", lang=lang) }}</span></p>
+            <h4>{{ trans(key="examples_mtbo_title", lang=lang) }}</h4>
+            <p>{{ trans(key="examples_mtbo_desc", lang=lang) }}</p>
+            <p class="counts">106 {{ trans(key="examples_objects", lang=lang) }} · 76 {{ trans(key="examples_candidates", lang=lang) }} · 31 {{ trans(key="examples_symbols", lang=lang) }}</p>
+            <p class="pdfs">
+              <a href="{{ mtbo }}mtbo-preview-training.pdf">{{ trans(key="examples_pdf_training", lang=lang) }}</a>
+              <a href="{{ mtbo }}mtbo-preview-candidates.pdf">{{ trans(key="examples_pdf_check", lang=lang) }}</a>
+              <a href="{{ mtbo }}">{{ trans(key="examples_project", lang=lang) }}</a>
+            </p>
+          </div>
+        </article>
+    </div>
+  </section>
+</article>
+{% endblock content %}

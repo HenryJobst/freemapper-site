@@ -5,6 +5,7 @@ import json
 import re
 import shutil
 import sys
+import unicodedata
 from pathlib import Path
 
 ROW = re.compile(
@@ -20,6 +21,67 @@ MTBO_ROW = re.compile(
     r'\[(?P<title>[^\]]+)\]\([^)]*\): (?P<desc>.*?) \| *(?P<objects>\d+) \| *(?P<candidates>\d+) \| *(?P<symbols>\d+) \|$'
 )
 LINK = re.compile(r'<a href="[^/"]+/(?P<file>[^"]+\.pdf)">(?P<label>[^<]+)</a>')
+
+
+# Directory prefix of an example outside Germany -> (id, German name, English name). A prefix that is not listed stops the
+# script, so a new country is noticed. The names must equal the headings of international.md and international.en.md.
+COUNTRIES = {
+    "belgium": ("belgium", "Belgien", "Belgium"),
+    "cesko": ("czechia", "Tschechien", "Czechia"),
+    "denmark": ("denmark", "Dänemark", "Denmark"),
+    "england": ("england", "England", "England"),
+    "finland": ("finland", "Finnland", "Finland"),
+    "france": ("france", "Frankreich", "France"),
+    "italy": ("italy", "Italien", "Italy"),
+    "netherlands": ("netherlands", "Niederlande", "Netherlands"),
+    "northern-ireland": ("northern-ireland", "Nordirland", "Northern Ireland"),
+    "norway": ("norway", "Norwegen", "Norway"),
+    "oesterreich": ("austria", "Österreich", "Austria"),
+    "polska": ("poland", "Polen", "Poland"),
+    "portugal": ("portugal", "Portugal", "Portugal"),
+    "schweiz": ("switzerland", "Schweiz", "Switzerland"),
+    "scotland": ("scotland", "Schottland", "Scotland"),
+    "spain": ("spain", "Spanien", "Spain"),
+    "sverige": ("sweden", "Schweden", "Sweden"),
+    "wales": ("wales", "Wales", "Wales"),
+}
+GERMANY = ("germany", "Deutschland", "Germany")
+
+
+def sort_key(name: str) -> str:
+    """Alphabetical order without the umlaut dots, so that Österreich stands among the O."""
+    plain = unicodedata.normalize("NFKD", name.replace("ß", "ss")).encode("ascii", "ignore").decode()
+    return plain.casefold()
+
+
+def country_of(directory: str, de_state: str, en_state: str) -> tuple[str, str, str]:
+    """The country of an example outside Germany, by the longest directory prefix; the heading must agree with the table."""
+    for prefix in sorted(COUNTRIES, key=len, reverse=True):
+        if directory.startswith(prefix + "-"):
+            entry = COUNTRIES[prefix]
+            if (entry[1], entry[2]) != (de_state, en_state):
+                sys.exit(f"{directory}: heading {de_state}/{en_state} differs from the table entry {entry[1]}/{entry[2]}")
+            return entry
+    sys.exit(f"unknown country prefix in {directory}: add it to COUNTRIES")
+
+
+def by_country(data: dict) -> dict:
+    """One entry per country with its sprint and forest examples, and the order of the countries in each language.
+    Germany keeps the order of the tables; MTBO rows follow the forest rows (they carry `sport`)."""
+    countries: dict[str, dict] = {}
+
+    def slot(entry: tuple[str, str, str]) -> dict:
+        return countries.setdefault(entry[0], {"de": entry[1], "en": entry[2], "sprint": [], "forest": []})
+
+    for kind in ("sprint", "forest"):
+        for e in data[kind]:
+            slot(GERMANY)[kind].append(e)
+    for e in data["mtbo"]:
+        slot(GERMANY)["forest"].append(e)
+    for e in data["international"]:
+        slot(country_of(e["dir"], e["de"]["state"], e["en"]["state"]))[e["kind"]].append(e)
+    order = {lang: sorted(countries, key=lambda c: sort_key(countries[c][lang])) for lang in ("de", "en")}
+    return {"countries": countries, "order": order}
 
 
 def tables(readme: Path) -> list[list[dict]]:
@@ -160,6 +222,9 @@ def main() -> None:
     for a, b in zip(mtbo(examples / "README.md"), mtbo(examples / "README.en.md")):
         if a["dir"] != b["dir"]:
             sys.exit(f"MTBO tables differ: {a['dir']} and {b['dir']}")
+        # The state is the one of the forest map of the same area (`mtbo-<place>` next to `<state>-<place>`).
+        twin = next((f for f in data["forest"] if f["dir"].endswith(a["dir"].removeprefix("mtbo-"))), None)
+        state = {"de": twin["de"]["state"], "en": twin["en"]["state"]} if twin else {"de": "Deutschland", "en": "Germany"}
         data["mtbo"].append(
             {
                 "dir": a["dir"],
@@ -170,8 +235,9 @@ def main() -> None:
                     {"file": p["file"], "kind": "training" if p["file"].endswith("-training.pdf") else "check"}
                     for p in a["pdfs"]
                 ],
-                "de": {"state": "MTBO", "title": a["title"], "desc": a["desc"]},
-                "en": {"state": "MTBO", "title": b["title"], "desc": b["desc"]},
+                "sport": "mtbo",
+                "de": {"state": state["de"], "title": a["title"], "desc": a["desc"]},
+                "en": {"state": state["en"], "title": b["title"], "desc": b["desc"]},
             }
         )
         target = out_images / a["dir"]
@@ -184,9 +250,10 @@ def main() -> None:
         target.mkdir(parents=True, exist_ok=True)
         for image in layers.glob("*.webp"):
             shutil.copyfile(image, target / image.name)
+    data = by_country(data)
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"examples: {len(data['sprint'])} sprint, {len(data['forest'])} forest, {len(intl)} international")
+    print(f"examples: {len(data['countries'])} countries, {sum(len(c['sprint']) + len(c['forest']) for c in data['countries'].values())} maps")
 
 
 if __name__ == "__main__":
