@@ -373,7 +373,8 @@ main { min-height: 60vh; }
 /* Beispielseite: Abschnitt je Ort, darin Unterabschnitte je Kartenart; MTBO ist ein Etikett an der Karte */
 .gallery section section { margin-top: 1.75rem; }
 .gallery section section > h3 { margin: 0 0 0.75rem; }
-.example-text h4 { margin: 0 0 0.35rem; font-size: 1.05rem; line-height: 1.3; }
+.example-text h3 { margin: 0 0 0.35rem; font-size: 1.05rem; line-height: 1.3; }
+.example .kind { display: inline-block; margin-left: 0.25rem; padding: 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
 .example .sport { display: inline-block; margin-left: 0.25rem; padding: 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.75rem; color: var(--accent-text); }
 .gallery .states-link { margin: 1.25rem 0 0.25rem; }
 .gallery .states-link span { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; margin-left: 0.4rem; }
