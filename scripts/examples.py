@@ -30,6 +30,7 @@ COUNTRIES = {
     "cesko": ("czechia", "Tschechien", "Czechia"),
     "denmark": ("denmark", "Dänemark", "Denmark"),
     "england": ("england", "England", "England"),
+    "estonia": ("estonia", "Estland", "Estonia"),
     "finland": ("finland", "Finnland", "Finland"),
     "france": ("france", "Frankreich", "France"),
     "italy": ("italy", "Italien", "Italy"),
