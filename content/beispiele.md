@@ -1,7 +1,7 @@
 +++
 title = "Beispiele"
 template = "gallery.html"
-description = "Beispielkarten von freemapper: je eine Sprint- und eine Waldkarte für Belgien, Dänemark, Deutschland, die Emilia-Romagna, England, Estland, Finnland, Frankreich, die Niederlande, Nordirland, Norwegen, Österreich, Polen, Portugal, Schottland, Schweden, die Schweiz, Spanien, Tschechien und Wales."
+description = "Beispielkarten von freemapper: je eine Sprint- und eine Waldkarte für Belgien, Dänemark, Deutschland, England, Estland, Finnland, Frankreich, Italien, die Niederlande, Nordirland, Norwegen, Österreich, Polen, Portugal, Schottland, Schweden, die Schweiz, Spanien, Tschechien und Wales."
 +++
 
 Für jedes Land gibt es eine Sprintkarte und eine Waldkarte, jeweils ein Gebiet, aus dem freemapper besonders viel
