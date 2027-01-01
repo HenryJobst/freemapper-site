@@ -7,7 +7,7 @@ freemapper ist freie Software unter der AGPL-3.0-or-later und bleibt es. Die Kar
 kosten nichts, und kein Funktionsumfang hängt von einer Zahlung ab.
 
 Die Entwicklung läuft mit KI-Modellen. Dafür zahle ich laufende Abonnements bei Anthropic und ChatGPT. Das Badge „KI-Aufwand“
-in der [README auf GitHub](https://github.com/HenryJobst/freemapper#readme) zeigt nicht diese Kosten, sondern was
+in der [README auf GitHub](https://github.com/HenryJobst/freemapper/blob/main/README.de.md) zeigt nicht diese Kosten, sondern was
 dieselbe Nutzung bei Abrechnung nach Token kosten würde. Wer freemapper nutzt und etwas dazu beitragen möchte, kann das
 über [GitHub Sponsors](https://github.com/sponsors/HenryJobst) tun, einmalig oder monatlich. Ohne GitHub-Konto geht es über [Ko-fi](https://ko-fi.com/freemapper). Das Geld hilft, die
 Abonnements zu bezahlen.
