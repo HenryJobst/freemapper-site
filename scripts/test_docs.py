@@ -20,16 +20,16 @@ def docs(*names: str) -> Docs:
 class Links(unittest.TestCase):
     def test_old_release_tag(self):
         links = docs("README.md", "README.en.md", "CHANGELOG.md", "CHANGELOG.en.md").links
-        self.assertEqual(links["README.md"], "@/freemapper.md")
-        self.assertEqual(links["README.en.md"], "@/freemapper.en.md")
-        self.assertEqual(links["CHANGELOG.en.md"], "@/aenderungen/freemapper.en.md")
+        self.assertEqual(links["README.md"], "@/freemapper.de.md")
+        self.assertEqual(links["README.en.md"], "@/freemapper.md")
+        self.assertEqual(links["CHANGELOG.en.md"], "@/aenderungen/freemapper.md")
 
     def test_new_release_tag(self):
         links = docs("README.md", "README.de.md", "CHANGELOG.md", "CHANGELOG.de.md").links
-        self.assertEqual(links["README.md"], "@/freemapper.en.md")
-        self.assertEqual(links["README.de.md"], "@/freemapper.md")
-        self.assertEqual(links["CHANGELOG.md"], "@/aenderungen/freemapper.en.md")
-        self.assertEqual(links["CHANGELOG.de.md"], "@/aenderungen/freemapper.md")
+        self.assertEqual(links["README.md"], "@/freemapper.md")
+        self.assertEqual(links["README.de.md"], "@/freemapper.de.md")
+        self.assertEqual(links["CHANGELOG.md"], "@/aenderungen/freemapper.md")
+        self.assertEqual(links["CHANGELOG.de.md"], "@/aenderungen/freemapper.de.md")
 
 
 if __name__ == "__main__":

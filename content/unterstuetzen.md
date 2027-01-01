@@ -1,16 +1,16 @@
 +++
-title = "freemapper unterstützen"
-description = "freemapper ist frei und bleibt es. Wer das Projekt nutzt und die Entwicklungskosten mittragen möchte, kann es über GitHub Sponsors oder Ko-fi tun."
+title = "Support freemapper"
+slug = "support"
+description = "freemapper is free and stays free. If you use the project and want to share the cost of developing it, you can do so through GitHub Sponsors or Ko-fi."
 +++
 
-freemapper ist freie Software unter der AGPL-3.0-or-later und bleibt es. Die Karten, die Programme und der Quelltext
-kosten nichts, und kein Funktionsumfang hängt von einer Zahlung ab.
+freemapper is free software under the AGPL-3.0-or-later and stays that way. The maps, the programs and the source code
+cost nothing, and no feature depends on a payment.
 
-Die Entwicklung läuft mit KI-Modellen. Dafür zahle ich laufende Abonnements bei Anthropic und ChatGPT. Das Badge „KI-Aufwand“
-in der [README auf GitHub](https://github.com/HenryJobst/freemapper#readme) zeigt nicht diese Kosten, sondern was
-dieselbe Nutzung bei Abrechnung nach Token kosten würde. Wer freemapper nutzt und etwas dazu beitragen möchte, kann das
-über [GitHub Sponsors](https://github.com/sponsors/HenryJobst) tun, einmalig oder monatlich. Ohne GitHub-Konto geht es über [Ko-fi](https://ko-fi.com/freemapper). Das Geld hilft, die
-Abonnements zu bezahlen.
+It is developed with AI models. I pay for ongoing subscriptions at Anthropic and ChatGPT for that. The "AI effort" badge in the
+[README on GitHub](https://github.com/HenryJobst/freemapper#readme) does not show those costs; it shows what the same
+usage would cost if billed per token. If you use freemapper and want to contribute, you can do so through
+[GitHub Sponsors](https://github.com/sponsors/HenryJobst), once or monthly. Without a GitHub account, you can use [Ko-fi](https://ko-fi.com/freemapper). The money helps pay for the subscriptions.
 
-Auch ohne Geld hilft es, eine Karte zu bauen und zu melden, was nicht stimmt: im
-[Issue-Tracker](https://github.com/HenryJobst/freemapper/issues).
+You can also help without money: build a map and report what is wrong in the
+[issue tracker](https://github.com/HenryJobst/freemapper/issues).

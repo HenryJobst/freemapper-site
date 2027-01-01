@@ -1,10 +1,10 @@
 +++
-title = "Handbuch"
-description = "Die Handbücher zu freemapper, freemapper-transfer, freemapper-courseplan und freemapper-print, jeweils zur neuesten Version: Schritt für Schritt zur OL-Karte und was bei Fehlermeldungen zu tun ist."
+title = "Manual"
+description = "The manuals of freemapper, freemapper-transfer, freemapper-courseplan and freemapper-print, each for the newest version: step by step to an orienteering map, and what to do about error messages."
 template = "docs-index.html"
 [extra]
 kind = "manual"
 +++
 
-Die Handbücher der Programme, jeweils zur neuesten Version. Sie erklären Schritt für Schritt, wie man mit den
-Programmen arbeitet und was bei einer Fehlermeldung zu tun ist.
+The manuals of the programs, each for the newest version. They explain step by step how to work with the
+programs and what to do about an error message.

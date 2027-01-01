@@ -3,8 +3,8 @@
 Usage: docs.py <checkout> <repo> <tag> <content dir> <static dir> [<release date>]
 
 - docs/manual/{de,en}.md become content/handbuch/<repo>/: the section page holds the introduction, every chapter
-  (a "## " heading) is a page of its own, German and English as translations.
-- The German and the English changelog (see layout.py) become content/aenderungen/<repo>.md and .en.md.
+  (a "## " heading) is a page of its own, English and German as translations.
+- The German and the English changelog (see layout.py) become content/aenderungen/<repo>.md (English) and .de.md.
 - Every heading keeps the anchor GitHub gives it, so links into the documents still work. Links within the manual
   point to the chapter page, links to the README and the changelog to the site's pages, other relative links to the
   file on GitHub at the release tag, and images are copied to static/handbuch-bilder/<repo>/.
@@ -24,6 +24,8 @@ import layout
 
 GITHUB = "https://github.com/HenryJobst"
 LANGS = ("de", "en")
+# English is the default language of the site, so its pages carry no suffix.
+SUFFIX = {"de": ".de", "en": ""}
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 MD_LINK = re.compile(r"(\]\()([^)\s]+)(\))")
@@ -176,7 +178,7 @@ class Docs:
         self.manuals = {lang: Manual(checkout / "docs/manual" / f"{lang}.md", lang) for lang in LANGS}
 
     def page(self, lang: str, chapter: int) -> str:
-        suffix = "" if lang == "de" else ".en"
+        suffix = SUFFIX[lang]
         if chapter == 0:
             return f"@/handbuch/{self.repo}/_index{suffix}.md"
         return f"@/handbuch/{self.repo}/k{chapter:02d}{suffix}.md"
@@ -191,15 +193,14 @@ class Docs:
                 return url
             return self.anchor_link(lang, anchor)
         resolved = posixpath.normpath(posixpath.join(base, path))
-        suffix = "" if lang == "de" else ".en"
+        suffix = SUFFIX[lang]
         if resolved in ("docs/manual/de.md", "docs/manual/en.md"):
             return self.anchor_link(resolved[-5:-3], anchor)
         for stem, page_path in (("CHANGELOG", f"@/aenderungen/{self.repo}"), ("README", f"@/{self.repo}")):
             for name_lang, name in layout.pair(self.checkout, stem).items():
                 if resolved == name:
-                    other = "" if name_lang == "de" else ".en"
                     end = f"#{anchor}" if anchor and stem == "CHANGELOG" else ""
-                    return f"{page_path}{other}.md{end}"
+                    return f"{page_path}{SUFFIX[name_lang]}.md{end}"
         if manual and resolved.startswith("docs/manual/") and re.search(r"\.(jpe?g|png|webp|gif|svg)$", resolved):
             name = resolved[len("docs/manual/"):]
             return f"/handbuch-bilder/{self.repo}/{name}"
@@ -256,7 +257,7 @@ class Docs:
             sys.exit(f"{self.repo}: {len(de.starts)} German and {len(en.starts)} English chapters")
         for lang in LANGS:
             m = self.manuals[lang]
-            suffix = "" if lang == "de" else ".en"
+            suffix = SUFFIX[lang]
             body = self.rewrite(m.lines, m.intro(), m.anchor_of, "docs/manual", lang, True, 0)
             (out / f"_index{suffix}.md").write_text(
                 front(m.title, "manual-index.html", self.repo, self.tag, weight=None, sort=True,
@@ -287,7 +288,7 @@ class Docs:
             first = next((i for i in range(1, len(lines)) if lines[i].startswith("## ")), len(lines))
             keep = [i for i in range(1, len(lines)) if i >= first or not lines[i].startswith("[")]
             body = self.rewrite(lines, keep, anchor_of, "", lang, False, 0)
-            suffix = "" if lang == "de" else ".en"
+            suffix = SUFFIX[lang]
             title = self.repo
             (changes / f"{self.repo}{suffix}.md").write_text(
                 front(title, "changelog.html", self.repo, self.tag, weight=None,

@@ -1,61 +1,61 @@
 +++
-title = "Datenschutzerklärung"
-description = "Datenschutzerklärung von freemapper.de: keine Cookies, kein Tracking, keine Inhalte von Drittanbietern; Hosting bei GitHub Pages."
+title = "Privacy policy"
+description = "Privacy policy of freemapper.de: no cookies, no tracking, no content from third parties; hosted on GitHub Pages."
+slug = "privacy"
 
 [extra]
 noindex = true
 +++
 
-## Verantwortlicher
+*This is a translation for convenience; the [German privacy policy](@/datenschutz.de.md) is the binding one.*
+
+## Controller
 
 Henry Jobst<br>
 Georgstr. 7A<br>
 12621 Berlin<br>
-Deutschland<br>
-E-Mail: [github@jobst-berlin.de](mailto:github@jobst-berlin.de)
+Germany<br>
+E-mail: [github@jobst-berlin.de](mailto:github@jobst-berlin.de)
 
-## Allgemeines
+## General
 
-Diese Website setzt keine Cookies, kein Analyse- oder Tracking-Tool und bindet keine Schriftarten oder sonstigen
-Ressourcen von Drittanbietern ein; die Schrift Inter liefert die Website selbst aus. Es werden keine Formulare
-betrieben, über die personenbezogene Daten an uns übermittelt würden.
+This website sets no cookies, uses no analytics or tracking tool and embeds no fonts or other resources from third
+parties; the website serves the typeface Inter itself. It runs no forms through which personal data would be sent to
+us.
 
 ## Hosting
 
-Diese Website wird über GitHub Pages gehostet, einen Dienst der GitHub, Inc. (bzw. der Muttergesellschaft Microsoft
-Corporation). Beim Aufruf der Seite verarbeitet GitHub als technischer Dienstleister automatisch sogenannte
-Server-Logdaten, die Ihr Browser übermittelt, insbesondere IP-Adresse, Datum und Uhrzeit der Anfrage, aufgerufene
-Seite sowie Browsertyp. Diese Verarbeitung dient der technischen Bereitstellung der Website (Art. 6 Abs. 1 lit. f
-DSGVO) und liegt außerhalb unseres unmittelbaren Einflusses. Eine Datenübermittlung in die USA ist dabei nicht
-ausgeschlossen; nähere Informationen finden Sie in der
-[Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
+This website is hosted on GitHub Pages, a service of GitHub, Inc. (or its parent company Microsoft Corporation). When
+the site is called up, GitHub as technical service provider automatically processes server log data that your browser
+transmits, in particular IP address, date and time of the request, the page called up and the browser type. This
+processing serves to provide the website technically (Art. 6 (1) (f) GDPR) and is outside our direct influence. A
+transfer of data to the USA cannot be ruled out; details are in
+[GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-## Links zu GitHub
+## Links to GitHub
 
-Quelltext, Downloads und Fehlermeldungen der Programme liegen auf GitHub. Wenn Sie einem Link dorthin folgen, gilt
-die Datenschutzerklärung von GitHub.
+The source code, downloads and issue trackers of the programs are on GitHub. If you follow a link there, GitHub's
+privacy statement applies.
 
-## Kontaktaufnahme per E-Mail
+## Contact by e-mail
 
-Wenn Sie uns per E-Mail kontaktieren, werden die von Ihnen mitgeteilten Daten (z. B. E-Mail-Adresse, Name, Inhalt
-der Nachricht) zum Zweck der Bearbeitung Ihrer Anfrage gespeichert (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Diese Daten
-geben wir nicht ohne Ihre Einwilligung weiter.
+If you contact us by e-mail, the data you give (such as e-mail address, name, content of the message) are stored to
+handle your request (Art. 6 (1) (b) or (f) GDPR). We do not pass these data on without your consent.
 
-Die Daten werden gelöscht, sobald Ihre Anfrage abschließend bearbeitet ist, soweit keine gesetzlichen
-Aufbewahrungspflichten entgegenstehen.
+The data are deleted once your request has been fully handled, unless legal retention duties stand against it.
 
-## Ihre Rechte
+## Your rights
 
-Sie haben jederzeit das Recht auf:
+You have the right at any time to:
 
-- Auskunft über die zu Ihrer Person gespeicherten Daten (Art. 15 DSGVO)
-- Berichtigung unrichtiger Daten (Art. 16 DSGVO)
-- Löschung Ihrer Daten (Art. 17 DSGVO)
-- Einschränkung der Verarbeitung (Art. 18 DSGVO)
-- Datenübertragbarkeit (Art. 20 DSGVO)
-- Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)
+- information about the data stored about you (Art. 15 GDPR)
+- rectification of incorrect data (Art. 16 GDPR)
+- erasure of your data (Art. 17 GDPR)
+- restriction of processing (Art. 18 GDPR)
+- data portability (Art. 20 GDPR)
+- object to the processing (Art. 21 GDPR)
 
-Zudem steht Ihnen ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde zu, etwa der Berliner Beauftragten für
-Datenschutz und Informationsfreiheit.
+You also have the right to lodge a complaint with a data protection authority, such as the Berlin Commissioner for
+Data Protection and Freedom of Information.
 
-Siehe auch: [Impressum](@/impressum.md)
+See also: [Legal notice](@/impressum.md)

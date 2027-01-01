@@ -48,6 +48,8 @@ jobs:
         run: zola build
       - name: Check internal links
         run: zola check --skip-external-links
+      - name: Redirects from the former addresses
+        run: python3 scripts/redirects.py public scripts/old-urls.txt
       - name: Size budget of the start page
         run: |
           # The start page with its stylesheet, upright font and hero image stays under 500 KB.

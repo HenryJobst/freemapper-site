@@ -1,46 +1,45 @@
 +++
 title = "freemapper-transfer"
 template = "program.html"
-description = "freemapper-transfer holt ein Kartenprojekt vom Rechner auf ein Android-Tablet und schickt die Änderungen aus dem Gelände zurück."
+description = "freemapper-transfer fetches a map project from the computer to an Android tablet and sends the changes made in the terrain back."
 aliases = ["app"]
 
 [extra]
 repo = "freemapper-transfer"
-role = "Aufs Tablet und zurück"
-lead = "Die Android-App freemapper-transfer holt ein Projekt von freemapper auf das Tablet und bringt die Änderungen aus dem Gelände wieder auf den Rechner."
-download_note = "Die App läuft ab Android 8. Die Prüfsumme zeigt, dass die Datei unverändert angekommen ist."
+role = "To the tablet and back"
+lead = "The Android app freemapper-transfer fetches a freemapper project to the tablet and brings the changes made in the terrain back to the computer."
+download_note = "The app runs on Android 8 and newer. The checksum shows that the file arrived unchanged."
 +++
 
-## Was sie macht
+## What it does
 
-- Sie verbindet sich über einen QR-Code mit dem Rechner. Ohne Kamera genügen Adresse und sechsstelliger Code.
-- Sie legt das Projekt mit Karte, Luftbild und allen Vorlagen dort ab, wo
-  [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) seine Karten sucht. Gezeichnet wird in Mapper.
-- Sie schickt nur die geänderten und neuen Dateien zurück, auch GPS-Tracks und Fotos.
-- Wurde die Karte inzwischen auch am Rechner geändert, bleiben beide Fassungen erhalten.
+- It connects to the computer by QR code. Without a camera, the address and a six-digit code are enough.
+- It puts the project with map, aerial photo and all templates where
+  [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) looks for its maps. You draw in Mapper.
+- It sends back only the changed and new files, also GPS tracks and photos.
+- If the map was changed on the computer meanwhile, both versions are kept.
 
-Sie braucht weder Konto noch Cloud: Rechner und Tablet müssen nur im selben Netz sein.
+It needs neither an account nor a cloud: the computer and the tablet only have to be in the same network.
 
-Die App ist nur für die Weiterbearbeitung mit OpenOrienteering Mapper gedacht. Die erzeugte OCAD-Datei
-bearbeitet man mobil stattdessen mit der OCAD App weiter.
+The app is only for going on in OpenOrienteering Mapper. The generated OCAD file
+is edited on mobile devices with the OCAD App instead.
 
-## Installieren
+## Installing
 
-1. Falls noch nicht geschehen, [OpenOrienteering Mapper](https://github.com/OpenOrienteering/mapper/releases/latest) auf dem Tablet
-   installieren. Auf fast alle Tablets passt die Datei mit `Android-arm64-v8a.apk` am Ende.
-2. `freemapper.de/app` auf dem Tablet öffnen und unten die APK-Datei herunterladen.
-3. Die Datei antippen und dem Browser beim ersten Mal erlauben, Apps zu installieren.
-4. Auf „Installieren“ tippen, die App öffnen und den Ordner `OOMapper` wählen.
+1. If it is not there yet, install [OpenOrienteering Mapper](https://github.com/OpenOrienteering/mapper/releases/latest) on the tablet. The
+   file ending in `Android-arm64-v8a.apk` fits almost all tablets.
+2. Open `freemapper.de/en/app` on the tablet and download the APK file below.
+3. Tap the file and, the first time, allow the browser to install apps.
+4. Tap "Install", open the app and choose the folder `OOMapper`.
 
-Das [Handbuch](@/handbuch/freemapper-transfer/_index.md) zeigt jeden Schritt mit Bildern und hilft, wenn die Installation
-nicht klappt.
+The [manual](@/handbuch/freemapper-transfer/_index.md) shows every step with pictures and helps if the installation fails.
 
-## Die erste Übertragung
+## The first transfer
 
-Am Rechner gibt freemapper ab Version 0.40.0 das Projekt frei:
+On the computer, freemapper 0.40.0 or newer shares the project:
 
 ```sh
-freemapper share mein-schulhof
+freemapper share my-school
 ```
 
-In der App auf „Code scannen“ tippen, die Kamera auf den Code am Rechner richten und das Projekt holen. Der Code steht im Browser und im Terminal.
+Tap "Scan code" in the app, point the camera at the code on the computer and fetch the project. The code is in the browser and in the terminal.

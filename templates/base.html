@@ -6,7 +6,7 @@
 {%- if page is defined %}{% set current = page %}{% else %}{% set current = section %}{% endif %}
 {#- The title names what the page is about first; pages of one program say which program and what kind of page they
     are, so no two pages of a language share a title. #}
-{%- set home = current.path == "/" or current.path == "/en/" %}
+{%- set home = current.path == "/" or current.path == "/de/" %}
 {%- if home %}{% set title = config.title ~ ": " ~ current.title %}
 {%- elif current.extra.number %}{% set title = current.title ~ " · " ~ trans(key="nav_manual", lang=lang) ~ " " ~ current.extra.repo %}
 {%- elif current.extra.repo and "/aenderungen/" in current.path %}{% set title = current.extra.repo ~ ": " ~ trans(key="changes", lang=lang) %}
