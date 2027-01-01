@@ -1,80 +1,80 @@
 +++
 title = "freemapper"
 template = "program.html"
-description = "freemapper macht aus offenen Geodaten den Ausgangsstand einer OL-Karte für OpenOrienteering Mapper und OCAD."
+description = "freemapper makes the starting point of an orienteering map for OpenOrienteering Mapper and OCAD from open geodata."
 
 [extra]
 repo = "freemapper"
-role = "Der Ausgangsstand der Karte"
-lead = "freemapper macht aus den offenen Geodaten eines Landes (Deutschland, Frankreich, Österreich, Polen, die Schweiz, Spanien und weitere) und aus OpenStreetMap ein Startprojekt für eine OL-Karte. Was die Daten sicher zeigen, ist schon gezeichnet; alles andere liegt als Vorlage oder Kandidat bereit."
+role = "The starting point of the map"
+lead = "freemapper turns the open geodata of a country (Austria, France, Germany, Poland, Spain, Switzerland and more) and OpenStreetMap into a starter project for an orienteering map. What the data show reliably is drawn already; everything else is ready as a template or a candidate."
 +++
 
-## Was es macht
+## What it makes
 
-- Eine georeferenzierte Karte für OpenOrienteering Mapper (`.omap`), auf Wunsch auch für OCAD. Gebäude, befestigte
-  Flächen, Wege, Treppen, Mauern, Gewässer und andere verlässliche Objekte sind schon gezeichnet.
-- Vorlagen zum Kartieren: Luftbild, Schummerung, Hangneigung, lokales Relief und die Höhe der Vegetation.
-- Was unsicher ist (Stadtmobiliar, viele Wege, Böschungen und Kuppen aus dem Gelände, Sperrgebiete), liegt als
-  Kandidat in einer eigenen Karte zum Prüfen gegen das Luftbild und im Gelände. Der Prüfausdruck zeichnet alle
-  Kandidaten lagetreu.
-- Eine Trainingskarte zum Drucken und Laufen, wie sie ist: Karte und Kandidaten zusammen, so aufgeräumt, dass
-  kein Symbol auf einem anderen liegt.
-- Hinweise zu Genehmigungen: Kreis, Gemeinde, Schutzgebiete, Naturdenkmale, Denkmale, Wald und Forstverwaltung
-  im Kartengebiet und wen man vor einer Veranstaltung meist fragt. Ein Hinweis, keine Rechtsauskunft.
+- A georeferenced map for OpenOrienteering Mapper (`.omap`), on request also for OCAD. Buildings, paved areas,
+  paths, stairs, walls, water and other reliable objects are drawn already.
+- Templates for mapping: aerial photo, hillshade, slope, local relief and the height of the vegetation.
+- What is uncertain (street furniture, many paths, banks and knolls from the terrain, out-of-bounds areas) comes
+  as candidates in a map of its own, to check against the aerial photo and in the terrain. The check print draws every
+  candidate true to position.
+- A training map to print and run on as it is: map and candidates together, cleaned up so that no symbol lies on
+  another.
+- Permit notes: Kreis, municipality, protected areas, natural monuments, monuments, forest and forest office in
+  the map area, and whom one usually asks before an event. A hint, not legal advice.
 
-## Kartenarten
+## Map kinds
 
-| Karte | Norm | Maßstab |
+| Map | Norm | Scale |
 |---|---|---|
-| Schulhof | ISSprOM 2019-2 | 1:1000 |
-| Sprint | ISSprOM 2019-2 | 1:500 bis 1:8000, meist 1:4000 |
-| Wald | ISOM 2017-2 | 1:5000 bis 1:25 000, meist 1:15 000 |
+| Schoolyard | ISSprOM 2019-2 | 1:1000 |
+| Sprint | ISSprOM 2019-2 | 1:500 to 1:8000, usually 1:4000 |
+| Forest | ISOM 2017-2 | 1:5000 to 1:25 000, usually 1:15 000 |
 
-Nutzbar sind Deutschland (alle 16 Bundesländer, jedes mit Geländemodell), Polen (GUGiK), Tschechien (ČÚZK), Österreich und die Schweiz mit Liechtenstein, jeweils mit Höhenmodell, Luftbild, Gebäuden und Landnutzung. Bei Österreich kommen das Höhenmodell vom BEV und das Luftbild von basemap.at; Gebäude in Tirol und Wien stammen aus den Landesdiensten, sonst aus dem Kartendienst des BEV, dazu Hinweise zu Schutzgebieten und Denkmälern. Bei der Schweiz kommen Geländemodell, Oberflächenmodell und Luftbild von der swisstopo ohne Schlüssel, die Gebäude aus swissTLM3D, dazu Hinweise zu Schutzgebieten, Kanton und Gemeinde. Schweden ist nutzbar: Geländemodell, Laserpunktwolken, Gebäude und Luftbild kommen von der Lantmäteriet (mit einem kostenlosen Geotorget-Konto), die Wege aus OpenStreetMap, dazu Hinweise zu Schutzgebieten und Denkmälern; Verwaltungseinheiten nennen die Hinweise noch nicht. Dänemark ist nutzbar: Geländemodell und Luftbild (12,5 cm) kommen von Datafordeler, Gebäude, Wald und Gewässer aus GeoDanmark Vektor (mit einem kostenlosen Datafordeler-Schlüssel), die Wege aus OpenStreetMap, dazu Hinweise zu Natura-2000-Gebieten und Fortidsminder; Punktwolken fehlen noch. Finnland ist nutzbar: Geländemodell (2 m), Luftbild (25 cm), Gebäude und Landnutzung kommen vom Maanmittauslaitos (mit einem kostenlosen API-Schlüssel), die Vegetation aus dessen Laserpunkten, die Wege aus OpenStreetMap, dazu Hinweise zu Natura-2000-Gebieten, Naturschutzgebieten und Denkmälern des Museovirasto; den nDOM rechnet freemapper aus den Laserpunkten. Estland ist nutzbar: Gelände- und Oberflächenmodell (1 m), Luftbild (10 oder 20 cm), Gebäude und Landnutzung kommen ohne Schlüssel vom Maa- ja Ruumiamet, die Vegetation aus dessen Laserpunkten, die Wege aus OpenStreetMap, dazu Hinweise zu Schutzgebieten, Denkmälern, Landkreis und Gemeinde. Frankreich (Mutterland und Korsika) ist nutzbar: Gelände- und Oberflächenmodell (LiDAR HD), Luftbild, Gebäude und Landnutzung kommen ohne Schlüssel vom IGN, die Vegetation aus den LiDAR-HD-Punktwolken, die Wege aus OpenStreetMap, dazu Hinweise zu Schutzgebieten, Staatswald, Denkmälern, Region, Département und Gemeinde. Spanien (Festland, Balearen und Kanaren) ist nutzbar: Geländemodell mit 5-m-Zellen und Luftbild vom IGN, Gebäude vom Catastro, Wege und Landnutzung aus OpenStreetMap; Genehmigungshinweise fehlen noch; das 2-m-Gelände und das Oberflächenmodell lädt man auf Wunsch selbst herunter. Portugal (Festland) ist nutzbar: Luftbild und Landnutzung von der DGT, Gebäude und Wege aus OpenStreetMap; das 2-m-Geländemodell lädt man nach einer kostenlosen Anmeldung bei der DGT selbst herunter, freemapper nennt die Kacheln. Die Niederlande (europäischer Teil) sind nutzbar: Gelände- und Oberflächenmodell (AHN), Luftbild, Gebäude (BAG), Landnutzung und Straßen (BGT) kommen ohne Schlüssel von PDOK, die Wege aus OpenStreetMap, die Vegetation aus den Laserpunktwolken des AHN, dazu Hinweise zu Natura-2000-Gebieten, Denkmälern, Provinz und Gemeinde. Belgien ist nutzbar (Schulhof-, Sprint- und Waldkarten in UTM 31N): Flandern mit Gelände- und Oberflächenmodell (DHMV II), Luftbild, Gebäuden (GRB) und auf Wunsch Laserpunktwolken für die Vegetation von Digitaal Vlaanderen, Brüssel mit Gelände, Luftbild (5 cm) und Gebäuden von UrbIS, die Wallonie mit Luftbild und Gebäuden (PICC) vom SPW, Wege und Landnutzung aus OpenStreetMap; das Gelände der Wallonie (MNT, 50 cm) lädt man selbst herunter, freemapper nennt die Dateien; Punktwolken nur in Flandern; dazu Hinweise zu Gemeinde, Provinz, Schutzgebieten und Kulturerbe. Eine Fläche darf über Regionsgrenzen reichen. Nordirland ist nutzbar: Gelände aus dem 1-m-LiDAR von OpenDataNI, wo es beflogen wurde, sonst aus dem 50-m-Höhenmodell der OSNI mit einer Warnung; Gebäude, Wege und Landnutzung aus OpenStreetMap, kein Luftbild; Hinweise zu Council, Schutzgebieten und Denkmälern. In Italien ist die Emilia-Romagna nutzbar: LiDAR-Gelände (0,5 m, sonst 5 m) und Luftbild kommen ohne Schlüssel von der Region, Gebäude, Wege und Landnutzung aus OpenStreetMap; es gibt noch keine Genehmigungshinweise. Ab der nächsten Version kommt das Trentino dazu: Gelände- und Oberflächenmodell (LiDAR 2014) und Luftbild (2015) der Autonomen Provinz Trient ohne Schlüssel, die Vegetation aus den Laserpunkten, Gebäude, Wege und Landnutzung aus OpenStreetMap; auch hier ohne Genehmigungshinweise. Norwegen ist nutzbar: Gelände- und Oberflächenmodell (0,25 m) kommen ohne Schlüssel von Kartverket, Gebäude, Wege und Landnutzung aus OpenStreetMap; es gibt kein Luftbild und keine Punktwolken; Hinweise zu Schutzgebieten, Fylke und Kommune.
-Wie gut die Karte wird, hängt von den Daten des Landes oder der Region ab; das [Handbuch](@/handbuch/freemapper/_index.md) nennt sie für
-jedes einzeln, die [Beispiele](@/beispiele.md) zeigen je
-eine Sprint- und eine Waldkarte für Belgien, Dänemark, Deutschland, England, Estland, Finnland, Frankreich, Italien, die Niederlande, Nordirland, Norwegen, Österreich, Polen, Portugal, Schottland, Schweden, die Schweiz, Spanien, Tschechien und Wales.
-In Großbritannien erstellt freemapper Schulhof-, Sprint- und Waldkarten aus amtlichem LiDAR und OpenStreetMap. Luftbilder sind nicht eingebunden.
+Usable are Germany (all 16 states, each with a terrain model), Poland (GUGiK), Czechia (ČÚZK), Austria and Switzerland with Liechtenstein, each with terrain model, aerial photos, buildings and land use. For Austria the terrain model comes from the BEV and the aerial photo from basemap.at; buildings in Tyrol and Vienna come from the state services, elsewhere from the map service of the BEV, with notes on protected areas and monuments. For Switzerland the terrain model, surface model and aerial photo come from swisstopo without a key, the buildings from swissTLM3D, plus notes on protected areas, canton and municipality. Sweden is usable: terrain model, laser point clouds, buildings and aerial photo come from Lantmäteriet (with a free Geotorget account), paths from OpenStreetMap, plus notes on protected areas and monuments; the notes name no administrative units yet. Denmark is usable: terrain model and aerial photo (12.5 cm) come from Datafordeler, buildings, forest and water from GeoDanmark Vektor (with a free Datafordeler key), paths from OpenStreetMap, plus notes on Natura 2000 areas and Fortidsminder (ancient monuments); point clouds are still missing. Finland is usable: terrain model (2 m), aerial photo (25 cm), buildings and land use come from the National Land Survey (Maanmittauslaitos, with a free API key), the vegetation from its laser points, paths from OpenStreetMap, plus notes on Natura 2000 areas, nature reserves and the monuments of the Finnish Heritage Agency; the nDSM is computed from the laser points. Estonia is usable: terrain and surface model (1 m), aerial photo (10 or 20 cm), buildings and land use come from the Land and Spatial Development Board without a key, the vegetation from its laser points, paths from OpenStreetMap, plus notes on protected areas, monuments, county and municipality. France (the mainland and Corsica) is usable: terrain and surface model (LiDAR HD), aerial photo, buildings and land use come from IGN without a key, the vegetation from the LiDAR HD point clouds, paths from OpenStreetMap, plus notes on protected areas, public forests, monuments, region, department and commune. Spain (the mainland, the Balearic and the Canary Islands) is usable: terrain model with 5 m cells and aerial photo from IGN, buildings from the Catastro, paths and land use from OpenStreetMap; permit notes are still missing; you can download the 2 m terrain and surface model yourself. Portugal (the mainland) is usable: aerial photo and land use from the DGT, buildings and paths from OpenStreetMap; you download the 2 m terrain model yourself after a free login at the DGT, and freemapper names the tiles. The Netherlands (European part) are usable: terrain and surface model (AHN), aerial photo, buildings (BAG), land use and roads (BGT) come from PDOK without a key, paths from OpenStreetMap, the vegetation from the AHN laser point clouds, plus notes on Natura 2000 areas, monuments, province and municipality. Belgium is usable (schoolyard, sprint and forest maps in UTM 31N): Flanders with terrain and surface model (DHMV II), aerial photo, buildings (GRB) and, on request, laser point clouds for the vegetation from Digitaal Vlaanderen, Brussels with terrain, aerial photo (5 cm) and buildings from UrbIS, Wallonia with aerial photo and buildings (PICC) from the SPW, paths and land use from OpenStreetMap; you download the terrain of Wallonia (MNT, 50 cm) yourself, and freemapper names the files; point clouds only in Flanders; plus notes on municipality, province, protected areas and heritage. An area may cross the border between regions. Northern Ireland is usable: terrain from the 1 m LiDAR of OpenDataNI where it was flown, elsewhere from the 50 m height model of OSNI with a warning; buildings, paths and land use from OpenStreetMap, no aerial imagery; notes on the council, protected areas and monuments. Emilia-Romagna in Italy is usable: LiDAR terrain (0.5 m, else 5 m) and aerial photo come from the region without a key, buildings, paths and land use from OpenStreetMap; there are no permit notes yet. From the next version, Trentino is added: terrain and surface model (LiDAR 2014) and aerial photo (2015) of the Autonomous Province of Trento without a key, the vegetation from the laser points, buildings, paths and land use from OpenStreetMap; no permit notes either. Norway is usable: terrain and surface model (0.25 m) come from Kartverket without a key, buildings, paths and land use from OpenStreetMap; there is no aerial photo and no point clouds; notes on protected areas, county and municipality.
+How good the map gets depends on the data of the country or region;
+the [manual](@/handbuch/freemapper/_index.md) names them for each, the
+[examples](@/beispiele.md) show a sprint and a forest map
+for Austria, Belgium, Czechia, Denmark, England, Estonia, Finland, France, Germany, Italy, the Netherlands, Northern Ireland, Norway, Poland, Portugal, Scotland, Spain, Sweden, Switzerland and Wales.
+In Great Britain, freemapper makes schoolyard, sprint and forest maps from official LiDAR and OpenStreetMap. Maps come without aerial imagery.
 
-Die Programmtexte gibt es auf Deutsch, Englisch und Polnisch und in 18 weiteren Sprachen (Tschechisch, Dänisch, Spanisch,
-Estnisch, Finnisch, Französisch, Ungarisch, Italienisch, Litauisch, Lettisch, Norwegisch, Niederländisch, Portugiesisch,
-Russisch, Slowakisch, Slowenisch, Schwedisch und Ukrainisch). Diese sind maschinell entworfen und nicht von
-Muttersprachlern gelesen. Die Sprache stellt man mit `--lang` oder `FREEMAPPER_LANG` ein.
+The program texts come in German, English and Polish and in 18 more languages (Czech, Danish, Spanish, Estonian,
+Finnish, French, Hungarian, Italian, Lithuanian, Latvian, Norwegian, Dutch, Portuguese, Russian, Slovak, Slovenian,
+Swedish and Ukrainian). These are machine-drafted and not read by native speakers. Set the language with `--lang` or
+`FREEMAPPER_LANG`.
 
-## Installieren
+## Install
 
-Unten das Archiv für Ihr System herunterladen und auspacken. Im Ordner liegt das Programm `freemapper`
-(unter Windows `freemapper.exe`) mit Handbuch und Lizenz.
+Download the archive for your system below and unpack it. The folder holds the program `freemapper` (on Windows
+`freemapper.exe`) with the manual and the licence.
 
-- macOS startet ein Programm aus dem Internet erst, wenn die Quarantäne-Markierung weg ist:
+- macOS starts a program from the internet only once the quarantine flag is gone:
   `xattr -d com.apple.quarantine freemapper`
-- Windows zeigt beim ersten Start „Der Computer wurde durch Windows geschützt“: *Weitere Informationen* →
-  *Trotzdem ausführen*.
-- Unter Linux läuft freemapper auf jeder Distribution.
+- Windows shows "Windows protected your PC" on the first start: *More info* → *Run anyway*.
+- On Linux, freemapper runs on any distribution.
 
-`freemapper --version` zeigt, ob alles geklappt hat. Später holt `freemapper update` die neueste Version.
+`freemapper --version` shows that it worked. Later, `freemapper update` fetches the newest version.
 
-## Die erste Karte
+## The first map
 
 ```sh
-freemapper init schulhof --place "Clara-Zetkin-Schule Strausberg" --kind schoolyard
-freemapper run schulhof --pdf --training
+freemapper init schoolyard --place "Clara-Zetkin-Schule Strausberg" --kind schoolyard
+freemapper run schoolyard --pdf --training
 ```
 
-Wer das Gebiet lieber auf einer Karte zeichnet, öffnet mit `freemapper select schulhof` die Gebietsseite im Browser oder mit `freemapper gui schulhof` die
-Desktop-Anwendung, ohne Browser.
-Ein KI-Assistent wie Claude oder Codex kann freemapper auch selbst installieren und bedienen; die Anleitung für ihn
-steht in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md).
+To draw the area on a map instead, `freemapper select schoolyard` opens the area page in the browser, and `freemapper gui schoolyard` opens the desktop
+app, without a browser. An AI
+assistant such as Claude or Codex can install and run freemapper itself; its instructions are in
+[AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md).
 
-## Aufs Tablet und zurück
+## To the tablet and back
 
-Mit `freemapper share` und der App [freemapper-transfer](@/freemapper-transfer.md) kommt das Projekt auf ein Android-Tablet, und die
-Änderungen aus dem Gelände kommen zurück. Das gilt nur für die Weiterbearbeitung mit OpenOrienteering Mapper; die OCAD-Datei bearbeitet man
-mobil stattdessen mit der OCAD App weiter.
+`freemapper share` and the app [freemapper-transfer](@/freemapper-transfer.md) take the project to an Android tablet and bring the changes made in
+the terrain back. This is only for going on in OpenOrienteering Mapper; the OCAD file is edited on mobile
+devices with the OCAD App instead.
 
-## In Gratic weiterzeichnen
+## Going on in Gratic
 
-Wer die Karte im Browser bearbeiten will, öffnet sie auf der Gebietsseite oder in der Desktop-Anwendung mit
-*In Gratic öffnen* im Karteneditor [Gratic](https://gratic.app). Dafür braucht man dort ein Konto. Gesendet wird erst
-nach *Accept* in Gratic, und nur die Grundkarte ohne Kandidaten und Vorlagen; was man in Gratic ändert, kommt nicht in
-den Projektordner zurück. Die Schritte stehen im [Handbuch](/handbuch/freemapper/14-spater-weiterarbeiten/#in-gratic-weiterzeichnen).
+To edit the map in the browser, open it in the map editor [Gratic](https://gratic.app) with *Open in Gratic* on the area
+page or in the desktop app. You need an account there. Nothing is sent before *Accept* in Gratic, and only the base map
+goes, without candidates and templates; what you change in Gratic does not come back to the project folder. The
+[manual](/handbuch/freemapper/14-working-on-later/#going-on-in-gratic) has the steps.

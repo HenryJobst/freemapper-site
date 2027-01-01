@@ -1,9 +1,9 @@
 +++
-title = "Beispiele aus den Bundesländern"
-path = "beispiele/bundeslaender"
+title = "Examples from the German states"
+path = "examples/states"
 template = "states.html"
-description = "Beispielkarten von freemapper für jedes Bundesland: eine Sprintkarte und eine Waldkarte, dazu die MTBO-Karten."
+description = "Example maps by freemapper for each German state: a sprint map and a forest map, and the MTBO maps."
 +++
 
-Für jedes Bundesland gibt es eine Sprintkarte und eine Waldkarte, jeweils ein Gebiet, aus dem freemapper besonders viel
-ableiten kann. Die Bilder zeigen wie auf der Übersicht meist den Prüfausdruck, die Sprintkarten sind im Maßstab 1:4000 gerechnet.
+For each German state there is a sprint map and a forest map, each of an area from which freemapper can derive a lot.
+As on the overview, most images show the check print; the sprint maps use the scale of 1:4000.

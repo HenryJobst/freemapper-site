@@ -1,48 +1,47 @@
 +++
-title = "Orientierungslaufkarten aus offenen Daten"
+title = "Orienteering maps from open data"
 template = "index.html"
 
 [extra]
-lead = "Die freemapper-Suite zeichnet aus amtlichen Geodaten und aus OpenStreetMap den Ausgangsstand einer OL-Karte, legt die Bahnen und druckt die Kartenblätter. Sie arbeitet in 18 Ländern Europas. Freie Software für Windows, macOS und Linux."
-cta_download = "freemapper herunterladen"
-cta_examples = "Beispiele ansehen"
-examples_url = "https://github.com/HenryJobst/freemapper/blob/main/examples/README.md"
-image_alt = "Trainingskarte des Viktoriaparks in Berlin-Kreuzberg: Gebäude grau, Parkflächen gelb und weiß, Privatgelände olivgrün, Wege und Treppen, Höhenlinien braun"
-image_caption = "Trainingskarte Viktoriapark, Berlin-Kreuzberg, Sprint 1:4000. freemapper hat sie aus offenen Daten erzeugt; ein Klick öffnet das PDF zum Drucken."
-programs_title = "So arbeiten die Programme zusammen"
+lead = "The freemapper suite draws the starting point of an orienteering map from official geodata and from OpenStreetMap, sets the courses and prints the map sheets. It works in 18 countries of Europe. Free software for Windows, macOS and Linux."
+cta_download = "Download freemapper"
+cta_examples = "See the examples"
+image_alt = "Training map of Viktoriapark in Berlin-Kreuzberg: buildings grey, park areas yellow and white, private ground olive green, paths and stairs, contours brown"
+image_caption = "Training map of Viktoriapark, Berlin-Kreuzberg, sprint 1:4000. freemapper made it from open data; click for the PDF to print."
+programs_title = "How the programs work together"
 steps = [
-  { repo = "freemapper", text = "erzeugt aus den amtlichen Daten des Landes den Ausgangsstand der Karte." },
-  { repo = "freemapper-transfer", text = "bringt sie zum Kartieren aufs Tablet und die Änderungen zurück. Das gilt für die Weiterbearbeitung mit OpenOrienteering Mapper; die erzeugte OCAD-Datei bearbeitet man mobil stattdessen mit der OCAD App weiter." },
-  { repo = "freemapper-courseplan", text = "legt die Bahnen auf der fertigen Karte." },
-  { repo = "freemapper-print", text = "druckt ein Kartenblatt je Bahn." },
+  { repo = "freemapper", text = "makes the starting point of the map from the official data of the country." },
+  { repo = "freemapper-transfer", text = "takes it to the tablet for mapping and brings the changes back. This is for going on in OpenOrienteering Mapper; the generated OCAD file is edited on mobile devices with the OCAD App instead." },
+  { repo = "freemapper-courseplan", text = "sets the courses on the finished map." },
+  { repo = "freemapper-print", text = "prints one map sheet per course." },
 ]
-states_title = "Für welche Orte?"
-states_text = "freemapper nutzt die offenen Geodaten eines Landes: Gebäude und Nutzung aus dem Kataster, Geländemodell, Luftbild und Oberflächenmodell, soweit das Land sie bereitstellt. Dazu kommt OpenStreetMap. Nutzbar sind Belgien, Dänemark, Deutschland (alle 16 Bundesländer), Estland, Finnland, Frankreich (Mutterland und Korsika), Großbritannien, Italien (die Emilia-Romagna und, ab der nächsten Version, das Trentino), Liechtenstein, die Niederlande, Nordirland, Norwegen, Österreich, Polen, Portugal, Schweden, die Schweiz, Spanien und Tschechien. Die Datenquellen je Land nennt das Handbuch."
-states = ["Belgien*", "Dänemark*", "Deutschland*", "Estland*", "Finnland*", "Frankreich", "Großbritannien*", "Italien: Emilia-Romagna, Trentino*", "Liechtenstein", "Niederlande*", "Nordirland*", "Norwegen*", "Österreich*", "Polen", "Portugal*", "Schweden*", "Schweiz", "Spanien*", "Tschechien"]
-states_missing = "* Einschränkungen. Belgien: das Gelände der Wallonie lädt man selbst herunter; Punktwolken nur in Flandern und nur auf Wunsch. Dänemark: nötig ist ein kostenloser Datafordeler-Schlüssel; keine Punktwolken, Genehmigungshinweise nur zu Natura-2000-Gebieten und Fortidsminder. Estland: außerhalb der Ortschaften lädt die erste Karte ein Luftbildblatt von 170 bis 350 MB. Finnland: nötig ist ein kostenloser API-Schlüssel des Maanmittauslaitos; Genehmigungshinweise ohne Gemeinden. Italien: nur die Emilia-Romagna und das Trentino, keine Genehmigungshinweise. Emilia-Romagna: wo das 0,5-m-Gelände fehlt, gilt ein 5-m-Modell, ein offenes Luftbild gibt es nicht überall; kein Oberflächenmodell, keine Punktwolken. Trentino: Höhenmodelle von 2014 und Luftbild von 2015. Großbritannien: kein Luftbild, Gebäude nur aus OpenStreetMap; wo LiDAR fehlt, nur grobes 50-m-Gelände. Niederlande: die erste Karte lädt den OpenStreetMap-Auszug des Landes (1,35 GB), und die Punktwolken brauchen Minuten je km². Nordirland: kein Luftbild, Gebäude nur aus OpenStreetMap; abseits der LiDAR-Gebiete nur grobes 50-m-Gelände. Norwegen: kein Luftbild (dafür braucht es ein Konto, das eine Privatperson nicht bekommt), keine Punktwolken; Gebäude, Wege und Landnutzung aus OpenStreetMap; die Genehmigungshinweise nennen keine Lage von Denkmälern. Österreich: Denkmäler nur als allgemeiner Hinweis, ohne ihre Lage. Portugal: das Geländemodell lädt man nach einer Anmeldung selbst herunter; kein Oberflächenmodell, keine Genehmigungshinweise. Schweden: nötig ist ein kostenloses Geotorget-Konto; die Genehmigungshinweise nennen noch keine Verwaltungseinheiten. Spanien: Gelände mit 5 m Auflösung; 2-m-Gelände und Oberflächenmodell lädt man optional selbst herunter. Keine Genehmigungshinweise."
-ai_title = "Mit einem KI-Assistenten"
-ai_text = "freemapper lässt sich auch von einem KI-Assistenten wie Claude oder Codex installieren und bedienen, über die Kommandozeile oder als MCP-Server. Man sagt, welche Karte man braucht und für welchen Ort; der Assistent legt das Projekt an und erzeugt die Karte. Die Anleitung für den Assistenten steht in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md)."
-free_title = "Freie Software"
-free_text = "Alle Programme sind freie Software unter der AGPL-3.0-or-later, der Quelltext liegt auf [GitHub](https://github.com/HenryJobst). Die Karten tragen die Quellenangaben, die die Lizenzen der Daten verlangen. Behalten Sie sie bei, wenn Sie eine Karte weitergeben. Wenn freemapper Ihnen nützt, können Sie die Entwicklung [unterstützen](/unterstuetzen/)."
+states_title = "For which places?"
+states_text = "freemapper uses the open geodata of a country: buildings and land use from the cadastre, terrain model, aerial photos and surface model, as far as the country provides them. OpenStreetMap comes on top. Usable are Austria, Belgium, Czechia, Denmark, Estonia, Finland, France (the mainland and Corsica), Germany (all 16 states), Great Britain, Italy (Emilia-Romagna and, from the next version, Trentino), Liechtenstein, the Netherlands, Northern Ireland, Norway, Poland, Portugal, Spain, Sweden and Switzerland. The manual names the data sources of each country."
+states = ["Austria*", "Belgium*", "Czechia", "Denmark*", "Estonia*", "Finland*", "France", "Germany*", "Great Britain*", "Italy: Emilia-Romagna, Trentino*", "Liechtenstein", "Netherlands*", "Northern Ireland*", "Norway*", "Poland", "Portugal*", "Spain*", "Sweden*", "Switzerland"]
+states_missing = "* Limitations. Austria: monuments only as a general hint, without their position. Belgium: you download the terrain of Wallonia yourself; point clouds only in Flanders and only on request. Denmark: a free Datafordeler key is needed; no point clouds, permit notes only for Natura 2000 areas and Fortidsminder (ancient monuments). Estonia: outside built-up areas the first map downloads an aerial photo sheet of 170 to 350 MB. Finland: a free API key of the National Land Survey is needed; permit notes without municipalities. Italy: only Emilia-Romagna and Trentino, no permit notes. Emilia-Romagna: where the 0.5 m terrain is missing, a 5 m model is used, and there is no open aerial photo everywhere; no surface model, no point clouds. Trentino: height models of 2014 and aerial photo of 2015. Great Britain: no aerial imagery, buildings only from OpenStreetMap; where LiDAR is missing, only coarse 50 m terrain. Netherlands: the first map downloads the country's OpenStreetMap extract (1.35 GB), and the point clouds take minutes per km². Northern Ireland: no aerial imagery, buildings only from OpenStreetMap; away from the LiDAR areas only coarse 50 m terrain. Norway: no aerial imagery (it needs an account a private person cannot get), no point clouds; buildings, paths and land use from OpenStreetMap; the permit notes give no position of monuments. Portugal: you download the terrain model yourself after logging in; no surface model, no permit notes. Spain: terrain at 5 m resolution; you can download a 2 m terrain and surface model yourself. No permit notes. Sweden: a free Geotorget account is needed; the permit notes name no administrative units yet."
+ai_title = "With an AI assistant"
+ai_text = "An AI assistant such as Claude or Codex can install and run freemapper, from the command line or as an MCP server. You say which map you need and for which place; the assistant sets up the project and makes the map. Its instructions are in [AGENTS.md](https://github.com/HenryJobst/freemapper/blob/main/AGENTS.md)."
+free_title = "Free software"
+free_text = "All programs are free software under the AGPL-3.0-or-later; the source is on [GitHub](https://github.com/HenryJobst). The maps carry the credit lines the data licences require. Keep them when you pass a map on. If freemapper is useful to you, you can [support its development](/support/)."
 
 [[extra.programs]]
 repo = "freemapper"
-role = "Der Ausgangsstand der Karte"
-text = "Zeichnet Gebäude, Wege, befestigte Flächen und alles andere, was die Daten sicher zeigen, und legt Luftbild, Schummerung, Hangneigung und Vegetationshöhen als Vorlagen dazu. Was unsicher ist, kommt als Kandidat zum Prüfen. Schulhof-, Sprint- und Waldkarten für OpenOrienteering Mapper und OCAD, auf Wunsch mit einer Trainingskarte zum Drucken und Hinweisen zu Genehmigungen."
+role = "The starting point of the map"
+text = "Draws buildings, paths, paved areas and everything else the data show reliably, and adds aerial photo, hillshade, slope and vegetation height as templates. What is uncertain comes as a candidate to check. Schoolyard, sprint and forest maps for OpenOrienteering Mapper and OCAD, on request with a training map to print and permit notes."
 
 [[extra.programs]]
 repo = "freemapper-transfer"
-role = "Aufs Tablet und zurück"
-text = "Eine Android-App für das Kartieren im Gelände: Sie holt das Projekt vom Rechner, gezeichnet wird in OpenOrienteering Mapper, und die Änderungen kommen über dasselbe WLAN zurück. Ohne Konto und ohne Cloud."
+role = "To the tablet and back"
+text = "An Android app for mapping in the terrain: it fetches the project from the computer, you draw in OpenOrienteering Mapper, and the changes come back over the same Wi-Fi. No account and no cloud."
 
 [[extra.programs]]
 repo = "freemapper-courseplan"
-role = "Bahnen legen"
-text = "Ein Editor im Browser für die Bahnen auf der fertigen Karte. Er prüft sie gegen die Wettkampfbestimmungen, gleicht mit Purple Pen ab und gibt IOF-XML 3.0 für die Auswertung aus."
-state = "In Arbeit, vieles schon nutzbar"
+role = "Setting courses"
+text = "An editor in the browser for the courses on the finished map. It checks them against the competition rules, syncs with Purple Pen and writes IOF XML 3.0 for the results software."
+state = "In progress, much of it usable"
 
 [[extra.programs]]
 repo = "freemapper-print"
-role = "Kartenblätter drucken"
-text = "Macht aus der fertigen Karte und den Bahnen die druckfertigen Blätter, eines je Bahn: ein Vektor-PDF im exakten Maßstab, mit Bahnaufdruck, Postenbeschreibung und Quellenangaben."
+role = "Printing map sheets"
+text = "Turns the finished map and the courses into print-ready sheets, one per course: a vector PDF at exact scale, with course overprint, control descriptions and credit lines."
 +++

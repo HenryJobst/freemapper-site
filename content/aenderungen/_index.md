@@ -1,9 +1,9 @@
 +++
-title = "Änderungen"
-description = "Die Änderungen an freemapper, freemapper-transfer, freemapper-courseplan und freemapper-print, Version für Version, die neueste zuerst."
+title = "Changes"
+description = "The changes to freemapper, freemapper-transfer, freemapper-courseplan and freemapper-print, version by version, newest first."
 template = "docs-index.html"
 [extra]
 kind = "changes"
 +++
 
-Was sich in jeder Version geändert hat, die neueste zuerst.
+What changed in each version, the newest first.

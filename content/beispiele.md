@@ -1,12 +1,13 @@
 +++
-title = "Beispiele"
+title = "Examples"
+slug = "examples"
 template = "gallery.html"
-description = "Beispielkarten von freemapper: je eine Sprint- und eine Waldkarte für Belgien, Dänemark, Deutschland, England, Estland, Finnland, Frankreich, Italien, die Niederlande, Nordirland, Norwegen, Österreich, Polen, Portugal, Schottland, Schweden, die Schweiz, Spanien, Tschechien und Wales."
+description = "Example maps by freemapper: a sprint and a forest map for Austria, Belgium, Czechia, Denmark, England, Estonia, Finland, France, Germany, Italy, the Netherlands, Northern Ireland, Norway, Poland, Portugal, Scotland, Spain, Sweden, Switzerland and Wales."
 +++
 
-Für jedes Land gibt es eine Sprintkarte und eine Waldkarte, jeweils ein Gebiet, aus dem freemapper besonders viel
-ableiten kann. Die Beispiele aller Bundesländer stehen auf einer eigenen Seite. Die meisten Bilder zeigen den Prüfausdruck: die Karte mit allen Kandidaten, lagetreu, so wie man ihn
-zum Prüfen ins Gelände mitnimmt. Er zeigt, was freemapper ableitet, und wirkt deshalb voller als eine fertige Karte.
-Die Sprintkarten sind im üblichen Maßstab 1:4000 gerechnet. Die Bilder zum Viktoriapark und zu den sechs britischen Beispielen zeigen die Trainingskarten zum Ausdrucken.
+For every country there is a sprint map and a forest map, each of an area from which freemapper can derive a lot. The examples of all German states have a page of their own.
+Most images show the check print: the map with every candidate, true to position, as one takes it into the terrain
+to check. It shows what freemapper derives and so looks fuller than a finished map. The sprint maps use the usual scale of 1:4000. The images for Viktoriapark and
+the six Great Britain examples show the printable training maps.
 
-Ein Klick auf ein Bild zeigt es groß. Die PDFs und die ganzen Projekte mit OOM- und OCAD-Dateien liegen auf GitHub.
+Click an image to see it large. The PDFs and the whole projects with OOM and OCAD files are on GitHub.

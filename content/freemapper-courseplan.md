@@ -1,40 +1,39 @@
 +++
 title = "freemapper-courseplan"
 template = "program.html"
-description = "freemapper-courseplan legt OL-Bahnen auf der fertigen Karte, prüft sie gegen die Wettkampfbestimmungen und gleicht mit Purple Pen ab."
+description = "freemapper-courseplan sets orienteering courses on the finished map, checks them against the competition rules and syncs with Purple Pen."
 
 [extra]
 repo = "freemapper-courseplan"
-role = "Bahnen legen"
-lead = "freemapper-courseplan ist das Bahnlegungsprogramm der Suite: Man legt die Bahnen in einem Editor im Browser auf der fertigen Karte aus OpenOrienteering Mapper. Das Programm ist in Arbeit, vieles ist schon nutzbar."
+role = "Setting courses"
+lead = "freemapper-courseplan is the course-setting program of the suite: you set the courses in an editor in the browser on the finished map from OpenOrienteering Mapper. The program is in progress; much of it is usable."
 +++
 
-## Was es macht
+## What it does
 
-- Posten, Bahnen und Sonderobjekte im Editor auf der Karte: Start, Ziel, Posten mit Code und Beschreibung,
-  Knickpunkte, Pflichtstrecken und Sperrgebiete.
-- Prüfungen nach den Wettkampfbestimmungen 2026, etwa Postenabstände, spitze Winkel und genug verschiedene erste
-  Posten, jeweils mit Quelle und mit begründeten Ausnahmen (`check`).
-- Purple Pen in beide Richtungen: importieren, exportieren und abgleichen, damit beide Programme nebeneinander
-  nutzbar sind.
-- IOF-XML 3.0 für die Auswertung.
-- Score-Bahnen mit Punktwerten, Zeitlimit und Vorschlägen für Postenstellen.
+- Controls, courses and special objects in the editor on the map: start, finish, controls with code and
+  description, bends, marked routes and out-of-bounds areas.
+- Checks by the German competition rules of 2026, such as control distances, sharp angles and enough different
+  first controls, each with its source and with reasoned exceptions (`check`).
+- Purple Pen both ways: import, export and sync, so both programs can be used side by side.
+- IOF XML 3.0 for the results software.
+- Score courses with point values, time limit and suggested control sites.
 
-Gedruckt werden die Bahnen mit [freemapper-print](@/freemapper-print.md).
+The courses are printed with [freemapper-print](@/freemapper-print.md).
 
-## Installieren
+## Install
 
-Unten das Archiv für Ihr System herunterladen und auspacken. Wie bei freemapper braucht macOS
-`xattr -d com.apple.quarantine freemapper-courseplan`, und Windows fragt beim ersten Start nach (*Weitere
-Informationen* → *Trotzdem ausführen*). `freemapper-courseplan --version` zeigt, ob alles geklappt hat;
-`freemapper-courseplan update` holt später die neueste Version.
+Download the archive for your system below and unpack it. As with freemapper, macOS needs
+`xattr -d com.apple.quarantine freemapper-courseplan`, and Windows asks on the first start (*More info* → *Run
+anyway*). `freemapper-courseplan --version` shows that it worked; `freemapper-courseplan update` fetches the newest
+version later.
 
-## Die erste Bahn
+## The first course
 
 ```sh
-freemapper-courseplan init halle.omap --title "Training"
-freemapper-courseplan edit halle.courseplan.toml
+freemapper-courseplan init hall.omap --title "Training"
+freemapper-courseplan edit hall.courseplan.toml
 ```
 
-`edit` öffnet den Editor im Browser. Die Anleitung für KI-Assistenten steht in
+`edit` opens the editor in the browser. The instructions for AI assistants are in
 [AGENTS.md](https://github.com/HenryJobst/freemapper-courseplan/blob/main/AGENTS.md).

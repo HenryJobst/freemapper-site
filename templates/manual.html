@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-{% set suffix = "" %}{% if lang == "en" %}{% set suffix = ".en" %}{% endif %}
+{% set suffix = "" %}{% if lang == "de" %}{% set suffix = ".de" %}{% endif %}
 {% set s = get_section(path="handbuch/" ~ page.extra.repo ~ "/_index" ~ suffix ~ ".md") %}
 {% set gh = config.extra.github ~ "/" ~ page.extra.repo %}
 <div class="wrap manual-grid">

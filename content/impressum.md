@@ -1,37 +1,40 @@
 +++
-title = "Impressum"
-description = "Impressum von freemapper.de mit den Angaben nach § 5 DDG und dem Kontakt zum Anbieter."
+title = "Legal notice"
+description = "Legal notice of freemapper.de with the details required by § 5 DDG and how to contact the provider."
+slug = "legal-notice"
 
 [extra]
 noindex = true
 +++
 
-## Angaben gemäß § 5 DDG
+*This is a translation for convenience; the [German legal notice](@/impressum.de.md) is the binding one.*
+
+## Information under § 5 DDG
 
 Henry Jobst<br>
 Georgstr. 7A<br>
 12621 Berlin<br>
-Deutschland
+Germany
 
-## Kontakt
+## Contact
 
-Telefon: +49 30 67388529<br>
-E-Mail: [github@jobst-berlin.de](mailto:github@jobst-berlin.de)
+Phone: +49 30 67388529<br>
+E-mail: [github@jobst-berlin.de](mailto:github@jobst-berlin.de)
 
-## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+## Responsible for the content under § 18 (2) MStV
 
-Henry Jobst, Anschrift wie oben.
+Henry Jobst, address as above.
 
-## Streitschlichtung
+## Dispute resolution
 
-Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
-teilzunehmen.
+We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration
+board.
 
-## Haftung für Inhalte
+## Liability for content
 
-Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir
-sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen
-zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung
-von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.
+As a service provider we are responsible for our own content on these pages under the general laws. We are not
+obliged, however, to monitor third-party information that is transmitted or stored, or to search for circumstances
+that point to unlawful activity. Obligations to remove or block the use of information under the general laws remain
+unaffected.
 
-Siehe auch: [Datenschutzerklärung](@/datenschutz.md)
+See also: [Privacy policy](@/datenschutz.md)
