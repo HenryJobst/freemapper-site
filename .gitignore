@@ -7,3 +7,4 @@
 /vendor/
 /content/handbuch/freemapper*/
 /content/aenderungen/freemapper*.md
+__pycache__/

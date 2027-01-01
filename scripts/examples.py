@@ -8,6 +8,8 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import layout
+
 ROW = re.compile(
     r'^\| <a href="(?P<dir>[^/"]+)/preview\.webp">.*?</a><br>(?P<links>.*?) \| (?P<kind>[^|]+?) \| '
     r'\[(?P<title>[^\]]+)\]\([^)]*\): (?P<desc>.*?) \| (?P<objects>\d+) \| (?P<candidates>\d+) \| (?P<symbols>\d+) \|$'
@@ -152,9 +154,10 @@ def paired(de: list[dict], en: list[dict]) -> list[dict]:
 
 def main() -> None:
     examples, out_json, out_images = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
-    abroad_de, abroad_en = rows(examples / "README.md")[0], rows(examples / "README.en.md")[0]
+    readme = layout.pair(examples, "README")
+    abroad_de, abroad_en = rows(examples / readme["de"])[0], rows(examples / readme["en"])[0]
     german_de, mtbo_de = rows(examples / "deutschland.md")
-    german_en, mtbo_en = rows(examples / "germany.en.md")
+    german_en, mtbo_en = rows(layout.first(examples, "germany.md", "germany.en.md"))
     if not abroad_de or not german_de:
         sys.exit("no example tables found")
     german = paired(german_de, german_en)
@@ -178,6 +181,8 @@ def main() -> None:
         target.mkdir(parents=True, exist_ok=True)
         for image in layers.glob("*.webp"):
             shutil.copyfile(image, target / image.name)
+    for e in [*german, *data["international"], *data["mtbo"]]:
+        e["layers"] = layout.pair(examples, "layers")
     data = by_country(data)
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

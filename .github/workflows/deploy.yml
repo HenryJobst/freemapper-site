@@ -32,6 +32,8 @@ jobs:
           echo "${ZOLA_SHA256}  ${archive}" | sha256sum -c -
           tar -xzf "${archive}" -C /usr/local/bin zola
           zola --version
+      - name: Tests of the build scripts
+        run: python3 -m unittest discover -s scripts
       - name: Fetch the releases
         env:
           GITHUB_TOKEN: ${{ github.token }}

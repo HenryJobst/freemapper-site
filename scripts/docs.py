@@ -4,7 +4,7 @@ Usage: docs.py <checkout> <repo> <tag> <content dir> <static dir> [<release date
 
 - docs/manual/{de,en}.md become content/handbuch/<repo>/: the section page holds the introduction, every chapter
   (a "## " heading) is a page of its own, German and English as translations.
-- CHANGELOG.md and CHANGELOG.en.md become content/aenderungen/<repo>.md and .en.md.
+- The German and the English changelog (see layout.py) become content/aenderungen/<repo>.md and .en.md.
 - Every heading keeps the anchor GitHub gives it, so links into the documents still work. Links within the manual
   point to the chapter page, links to the README and the changelog to the site's pages, other relative links to the
   file on GitHub at the release tag, and images are copied to static/handbuch-bilder/<repo>/.
@@ -19,6 +19,8 @@ import shutil
 import sys
 import unicodedata
 from pathlib import Path
+
+import layout
 
 GITHUB = "https://github.com/HenryJobst"
 LANGS = ("de", "en")
@@ -192,11 +194,12 @@ class Docs:
         suffix = "" if lang == "de" else ".en"
         if resolved in ("docs/manual/de.md", "docs/manual/en.md"):
             return self.anchor_link(resolved[-5:-3], anchor)
-        if resolved in ("CHANGELOG.md", "CHANGELOG.en.md"):
-            other = "" if resolved == "CHANGELOG.md" else ".en"
-            return f"@/aenderungen/{self.repo}{other}.md" + (f"#{anchor}" if anchor else "")
-        if resolved in ("README.md", "README.en.md"):
-            return f"@/{self.repo}{'' if resolved == 'README.md' else '.en'}.md"
+        for stem, page_path in (("CHANGELOG", f"@/aenderungen/{self.repo}"), ("README", f"@/{self.repo}")):
+            for name_lang, name in layout.pair(self.checkout, stem).items():
+                if resolved == name:
+                    other = "" if name_lang == "de" else ".en"
+                    end = f"#{anchor}" if anchor and stem == "CHANGELOG" else ""
+                    return f"{page_path}{other}.md{end}"
         if manual and resolved.startswith("docs/manual/") and re.search(r"\.(jpe?g|png|webp|gif|svg)$", resolved):
             name = resolved[len("docs/manual/"):]
             return f"/handbuch-bilder/{self.repo}/{name}"
@@ -278,7 +281,7 @@ class Docs:
             shutil.copytree(self.checkout / "docs/manual" / d, target)
         changes = self.content / "aenderungen"
         changes.mkdir(parents=True, exist_ok=True)
-        for lang, name in (("de", "CHANGELOG.md"), ("en", "CHANGELOG.en.md")):
+        for lang, name in layout.pair(self.checkout, "CHANGELOG").items():
             lines = (self.checkout / name).read_text(encoding="utf-8").splitlines()
             anchor_of = anchors(lines)
             first = next((i for i in range(1, len(lines)) if lines[i].startswith("## ")), len(lines))
@@ -288,14 +291,15 @@ class Docs:
             title = self.repo
             (changes / f"{self.repo}{suffix}.md").write_text(
                 front(title, "changelog.html", self.repo, self.tag, weight=None,
-                      description=CHANGES[lang].format(repo=self.repo), updated=self.updated), encoding="utf-8"
+                      description=CHANGES[lang].format(repo=self.repo), updated=self.updated, source=name),
+                encoding="utf-8"
             )
             with open(changes / f"{self.repo}{suffix}.md", "a", encoding="utf-8") as f:
                 f.write(body)
 
 
 def front(title: str, template: str, repo: str, tag: str, weight, slug_: str | None = None, sort: bool = False,
-          number: str | None = None, description: str = "", updated: str = "") -> str:
+          number: str | None = None, description: str = "", updated: str = "", source: str = "") -> str:
     lines = ["+++", f"title = {toml(title)}", f'template = "{template}"']
     if description:
         lines.append(f"description = {toml(description)}")
@@ -310,6 +314,8 @@ def front(title: str, template: str, repo: str, tag: str, weight, slug_: str | N
     lines += ["", "[extra]", f'repo = "{repo}"', f'tag = "{tag}"']
     if number:
         lines.append(f'number = "{number}"')
+    if source:
+        lines.append(f'source = "{source}"')
     lines += ["+++", ""]
     return "\n".join(lines)
 
