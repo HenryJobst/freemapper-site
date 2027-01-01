@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from docs import Docs
+from docs import Docs, german_links
 
 
 def docs(*names: str) -> Docs:
@@ -30,6 +30,16 @@ class Links(unittest.TestCase):
         self.assertEqual(links["README.de.md"], "@/freemapper.de.md")
         self.assertEqual(links["CHANGELOG.md"], "@/aenderungen/freemapper.md")
         self.assertEqual(links["CHANGELOG.de.md"], "@/aenderungen/freemapper.de.md")
+
+
+class GermanSiteLinks(unittest.TestCase):
+    def test_paths_of_the_site_lead_to_german(self):
+        self.assertEqual(german_links("Öffne `freemapper.de/app` oder <https://freemapper.de/handbuch/freemapper/>."),
+                         "Öffne `freemapper.de/de/app` oder <https://freemapper.de/de/handbuch/freemapper/>.")
+
+    def test_home_and_marked_addresses_stay(self):
+        text = "https://freemapper.de/ und freemapper.de/de/app/ und https://freemapper.de/en/app/"
+        self.assertEqual(german_links(text), text)
 
 
 if __name__ == "__main__":

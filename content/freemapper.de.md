@@ -77,4 +77,4 @@ mobil stattdessen mit der OCAD App weiter.
 Wer die Karte im Browser bearbeiten will, öffnet sie auf der Gebietsseite oder in der Desktop-Anwendung mit
 *In Gratic öffnen* im Karteneditor [Gratic](https://gratic.app). Dafür braucht man dort ein Konto. Gesendet wird erst
 nach *Accept* in Gratic, und nur die Grundkarte ohne Kandidaten und Vorlagen; was man in Gratic ändert, kommt nicht in
-den Projektordner zurück. Die Schritte stehen im [Handbuch](/handbuch/freemapper/14-spater-weiterarbeiten/#in-gratic-weiterzeichnen).
+den Projektordner zurück. Die Schritte stehen im [Handbuch](/de/handbuch/freemapper/14-spater-weiterarbeiten/#in-gratic-weiterzeichnen).

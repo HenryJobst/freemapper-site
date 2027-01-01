@@ -77,4 +77,4 @@ devices with the OCAD App instead.
 To edit the map in the browser, open it in the map editor [Gratic](https://gratic.app) with *Open in Gratic* on the area
 page or in the desktop app. You need an account there. Nothing is sent before *Accept* in Gratic, and only the base map
 goes, without candidates and templates; what you change in Gratic does not come back to the project folder. The
-[manual](/en/handbuch/freemapper/14-working-on-later/#going-on-in-gratic) has the steps.
+[manual](/handbuch/freemapper/14-working-on-later/#going-on-in-gratic) has the steps.

@@ -28,7 +28,7 @@ bearbeitet man mobil stattdessen mit der OCAD App weiter.
 
 1. Falls noch nicht geschehen, [OpenOrienteering Mapper](https://github.com/OpenOrienteering/mapper/releases/latest) auf dem Tablet
    installieren. Auf fast alle Tablets passt die Datei mit `Android-arm64-v8a.apk` am Ende.
-2. `freemapper.de/app` auf dem Tablet öffnen und unten die APK-Datei herunterladen.
+2. `freemapper.de/de/app` auf dem Tablet öffnen und unten die APK-Datei herunterladen.
 3. Die Datei antippen und dem Browser beim ersten Mal erlauben, Apps zu installieren.
 4. Auf „Installieren“ tippen, die App öffnen und den Ordner `OOMapper` wählen.
 

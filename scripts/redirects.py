@@ -2,11 +2,13 @@
 page of the built site holds. GitHub Pages has no real redirects. Usage: redirects.py <public dir> <old urls file>."""
 
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote
 
 BASE = "https://freemapper.de"
+ALIAS = re.compile(r'content="0; url=' + re.escape(BASE) + r'([^"]+)"')
 
 
 def target(old: str, new: set[str]) -> str | None:
@@ -41,13 +43,17 @@ def stub(to: str) -> str:
 
 def write(public: Path, old_urls: list[str]) -> int:
     """Writes the redirect pages into `public` and returns how many."""
-    # Taken before the first stub, so that no redirect leads to a redirect.
+    # Taken before the first stub, so that no redirect leads to another one.
     new = {"/" + "".join(p + "/" for p in f.parent.relative_to(public).parts) for f in public.rglob("index.html")}
     written = 0
     for old in old_urls:
         to = target(old, new)
         if to is None:
             continue
+        # An alias page of Zola drops the query: lead to where it leads.
+        alias = ALIAS.search((public / to.strip("/") / "index.html").read_text(encoding="utf-8"))
+        if alias:
+            to = alias[1]
         page = public / old.strip("/") / "index.html"
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(stub(to), encoding="utf-8")

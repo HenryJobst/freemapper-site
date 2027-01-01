@@ -38,6 +38,11 @@ CHANGES = {
 }
 
 
+def german_links(line: str) -> str:
+    """Site addresses in a German text without a language prefix led to German pages; those are under /de/ now."""
+    return re.sub(r"(freemapper\.de/)(?!de/|en/)(?=[a-z])", r"\1de/", line)
+
+
 def plain(text: str) -> str:
     """The text of a heading as GitHub renders it: links to their text, no code ticks or emphasis."""
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
@@ -239,6 +244,8 @@ class Docs:
                 line = f"{'#' * level} {m[2]} {{#{anchor_of[i]}}}"
             line = MD_LINK.sub(lambda x: x[1] + self.target(x[2], base, lang, manual) + x[3], line)
             line = HTML_LINK.sub(lambda x: x[1] + self.html_target(x[2], base, lang, manual) + x[3], line)
+            if lang == "de":
+                line = german_links(line)
             out.append(line)
         return "\n".join(out).strip() + "\n"
 

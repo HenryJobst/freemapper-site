@@ -45,6 +45,14 @@ class Write(unittest.TestCase):
         self.assertLess(stub.index(script), stub.index(refresh))
         self.assertIn('<html lang="de">', (self.public / "beispiele/index.html").read_text(encoding="utf-8"))
 
+    def test_old_address_of_an_alias_leads_to_its_page(self):
+        (self.public / "app").mkdir()
+        (self.public / "app/index.html").write_text(
+            '<noscript><meta content="0; url=https://freemapper.de/examples/" http-equiv=refresh></noscript>', encoding="utf-8")
+        write(self.public, ["/en/app/"])
+        # The alias page of Zola drops the query, so the redirect goes past it.
+        self.assertIn('url=/examples/">', (self.public / "en/app/index.html").read_text(encoding="utf-8"))
+
     def test_a_stub_is_no_target(self):
         write(self.public, ["/en/", "/en/gone/"])
         self.assertIn('url=/">', (self.public / "en/gone/index.html").read_text(encoding="utf-8"))
