@@ -15,6 +15,14 @@ steps = [
   { repo = "freemapper-courseplan", text = "legt die Bahnen auf der fertigen Karte." },
   { repo = "freemapper-print", text = "druckt ein Kartenblatt je Bahn." },
 ]
+video_title = "Von offenen Daten zum Kartenblatt in 80 Sekunden"
+video_text = """
+Das Video zeigt fünf Schritte an einer Karte des Parks Sanssouci in Potsdam: freemapper erzeugt die Grundkarte, freemapper-transfer bringt sie aufs Tablet, Sie zeichnen in OpenOrienteering Mapper, die Änderungen kommen zurück auf den Computer, und freemapper-print macht daraus das Kartenblatt. Das Video hat keinen Ton, die Texte darin sind englisch.
+
+Die Änderungen sind ein Beispiel; niemand hat diese Karte im Gelände geprüft. Wartezeiten sind herausgeschnitten. freemapper-print ist noch eine Vorschau.
+"""
+video_label = "Video ohne Ton: fünf Schritte an einer Karte des Parks Sanssouci, von der Grundkarte über das Tablet bis zum gedruckten Blatt"
+video_credit = "Karte: © OpenStreetMap contributors, ODbL | © GeoBasis-DE/LGB 2025, dl-de/by-2-0 [Daten geändert] | Landeshauptstadt Potsdam, Bäume der Stadtkarte, dl-de/zero-2-0"
 states_title = "Für welche Orte?"
 states_text = "freemapper nutzt die offenen Geodaten eines Landes: Gebäude und Nutzung aus dem Kataster, Geländemodell, Luftbild und Oberflächenmodell, soweit das Land sie bereitstellt. Dazu kommt OpenStreetMap. Nutzbar sind Belgien, Dänemark, Deutschland (alle 16 Bundesländer), Estland, Finnland, Frankreich (Mutterland und Korsika), Großbritannien, Italien (die Emilia-Romagna und, ab der nächsten Version, Südtirol und das Trentino), Liechtenstein, die Niederlande, Nordirland, Norwegen, Österreich, Polen, Portugal, Schweden, die Schweiz, Spanien und Tschechien. Die Datenquellen je Land nennt das Handbuch."
 states = ["Belgien*", "Dänemark*", "Deutschland*", "Estland*", "Finnland*", "Frankreich", "Großbritannien*", "Italien: Emilia-Romagna, Südtirol, Trentino*", "Liechtenstein", "Niederlande*", "Nordirland*", "Norwegen*", "Österreich*", "Polen", "Portugal*", "Schweden*", "Schweiz", "Spanien*", "Tschechien"]
