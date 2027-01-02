@@ -20,6 +20,8 @@ skip_prefixes = ["https://github.com/HenryJobst/freemapper-courseplan/blob/v0.18
 
 [extra]
 github = "https://github.com/HenryJobst"
+instagram = "https://www.instagram.com/freemapper/"
+facebook = "https://www.facebook.com/profile.php?id=61598306338862"
 # A preview is not indexed (noindex); on freemapper.de it is off.
 preview = false
 
