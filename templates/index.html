@@ -46,6 +46,17 @@
   </div>
 </section>
 
+<section id="video" class="wrap block suite-video">
+  <div>
+    <h2>{{ x.video_title }}</h2>
+    {{ x.video_text | markdown | safe }}
+    <p class="note">{{ x.video_credit }}</p>
+  </div>
+  <video controls playsinline muted preload="none" width="720" height="1280" poster="{{ get_url(path='video/suite-poster.webp') }}" aria-label="{{ x.video_label }}">
+    <source src="{{ get_url(path='video/suite.mp4') }}" type="video/mp4">
+  </video>
+</section>
+
 <section class="wrap block">
   <h2>{{ x.states_title }}</h2>
   {% include "status-notice.html" %}

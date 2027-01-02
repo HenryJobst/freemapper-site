@@ -175,6 +175,15 @@ footer.site a { color: var(--muted); }
   * { transition: none !important; animation: none !important; }
 }
 
+/* The upright video of the suite beside its text, below it on a narrow screen */
+.suite-video { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 2rem 3rem; align-items: center; }
+.suite-video > div > p { max-width: 42rem; }
+.suite-video video { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--map-bg); }
+@media (max-width: 52rem) {
+  .suite-video { grid-template-columns: minmax(0, 1fr); }
+  .suite-video video { max-width: 20rem; margin: 0 auto; }
+}
+
 /* Program pages */
 .program { padding-top: 3rem; padding-bottom: 3.5rem; }
 .program-head { max-width: 42rem; margin-bottom: 2rem; }

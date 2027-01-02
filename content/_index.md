@@ -15,6 +15,14 @@ steps = [
   { repo = "freemapper-courseplan", text = "sets the courses on the finished map." },
   { repo = "freemapper-print", text = "prints one map sheet per course." },
 ]
+video_title = "From open data to the sheet in 80 seconds"
+video_text = """
+The video shows five steps with a map of Sanssouci Park in Potsdam: freemapper makes the base map, freemapper-transfer takes it to the tablet, you draw in OpenOrienteering Mapper, the changes come back to the computer, and freemapper-print makes the sheet. It has no sound.
+
+The edits are an example; nobody has checked this map in the terrain. The video leaves out the waiting times. freemapper-print is still a preview.
+"""
+video_label = "Video without sound: five steps with a map of Sanssouci Park, from the base map over the tablet to the printed sheet"
+video_credit = "Map: © OpenStreetMap contributors, ODbL | © GeoBasis-DE/LGB 2025, dl-de/by-2-0 [data edited] | Landeshauptstadt Potsdam, Bäume der Stadtkarte, dl-de/zero-2-0"
 states_title = "For which places?"
 states_text = "freemapper uses the open geodata of a country: buildings and land use from the cadastre, terrain model, aerial photos and surface model, as far as the country provides them. OpenStreetMap comes on top. Usable are Austria, Belgium, Czechia, Denmark, Estonia, Finland, France (the mainland and Corsica), Germany (all 16 states), Great Britain, Italy (Emilia-Romagna and, from the next version, South Tyrol and Trentino), Liechtenstein, the Netherlands, Northern Ireland, Norway, Poland, Portugal, Spain, Sweden and Switzerland. The manual names the data sources of each country."
 states = ["Austria*", "Belgium*", "Czechia", "Denmark*", "Estonia*", "Finland*", "France", "Germany*", "Great Britain*", "Italy: Emilia-Romagna, South Tyrol, Trentino*", "Liechtenstein", "Netherlands*", "Northern Ireland*", "Norway*", "Poland", "Portugal*", "Spain*", "Sweden*", "Switzerland"]
