@@ -35,6 +35,7 @@ norway = "Norwegen"
 finland = "Finnland"
 emiliaromagna = "Emilia-Romagna"
 trentino = "Trentino"
+southtyrol = "Südtirol"
 estonia = "Estland"
 
 [en]
@@ -71,4 +72,5 @@ norway = "Norway"
 finland = "Finland"
 emiliaromagna = "Emilia-Romagna"
 trentino = "Trentino"
+southtyrol = "South Tyrol"
 estonia = "Estonia"
